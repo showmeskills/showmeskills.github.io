@@ -157,15 +157,15 @@
   "analytics": {
     "settings": "Analytics settings",
     "title": "Site analytics",
-    "description": "Google Analytics measures visits and feature use. In Australia, analytics cookies are enabled by default. You can turn off analytics at any time.",
-    "decline": "Turn off analytics",
-    "accept": "Allow analytics cookies"
+    "description": "Can we use Google Analytics to understand how visitors use this site? You can change your choice in the footer.",
+    "decline": "Decline analytics",
+    "accept": "Allow analytics"
   },
   "privacy": {
     "chat": "When live AI is enabled, chat text and recent context go to Cloudflare Workers AI to generate a reply. Conversation history stays in the open browser tab during the session.",
     "messages": "Messages and optional reply emails are stored for up to 30 days. Telegram sends Terry a private notification. If Terry reads the message through the bot, Telegram also processes its contents.",
     "preview": "The local preview stores test messages locally. When Telegram notifications are enabled, the bot sends Terry a private message reference.",
-    "analytics": "Google Analytics starts automatically to measure page visits and interactions such as language switches and successful message submissions. Analytics cookies are enabled by default in Australia. Elsewhere, Google receives measurements without analytics cookies unless you allow them. Analytics events exclude chat text, message content, email addresses, verification tokens and message references. Use Analytics settings in the footer to turn off analytics or change your choice."
+    "analytics": "If you allow analytics, Google Analytics uses analytics cookies to measure page visits and actions such as language switches and successful message submissions. Analytics events exclude chat text, message content, email addresses, verification tokens and message references. This browser remembers your choice. Use Analytics settings in the footer to change it."
   },
   "projects": {
     "cms": {

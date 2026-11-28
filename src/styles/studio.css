@@ -1,7 +1,6 @@
 /* Token pairs resolve from the persisted or system-driven color scheme in site.css. */
 :root{
   --rail-size:82px;--mast-size:66px;
-  --bg:light-dark(#f5f3ed,#0b1216);
   --header:light-dark(#fbf9f3,#0e171c);
   --surface:light-dark(#fffdf8,#121d22);
   --fg:light-dark(#172925,#f6f4f3);

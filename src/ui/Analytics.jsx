@@ -16,14 +16,16 @@ export default function Analytics({copy}) {
   const [choice,setChoice] = useState(null)
   const heading = useRef(null)
   const settings = useRef(null)
+  const openedFromSettings = useRef(false)
 
   useEffect(()=>{
     const analytics = analyticsForPage()
     function sync() {
       const saved = readChoice()
-      analytics.setConsent(saved ?? 'default')
+      analytics.setConsent(saved)
       analytics.flushNavigation()
       setChoice(saved)
+      setOpen(saved === null)
     }
     function syncTabs(event) {
       if (event.key === consentKey || event.key === null) sync()
@@ -58,14 +60,16 @@ export default function Analytics({copy}) {
     analyticsForPage().setConsent(next)
     setChoice(next)
     setOpen(false)
-    settings.current?.focus()
+    if (openedFromSettings.current) settings.current?.focus({preventScroll:true})
+    openedFromSettings.current = false
   }
 
   if (!ready) return null
   return <>
     <button ref={settings} className="analytics-settings" type="button" aria-expanded={open}
       aria-controls="analytics-preferences" onClick={()=>{
-        if (!open) requestAnimationFrame(()=>heading.current?.focus())
+        openedFromSettings.current = !open
+        if (!open) requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}))
         setOpen(!open)
       }}>{copy.settings}</button>
     <section id="analytics-preferences" className="analytics-preferences" hidden={!open} aria-labelledby="analytics-title">
