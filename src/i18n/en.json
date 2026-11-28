@@ -143,7 +143,7 @@
     "skillsTitle": "Tools I work with",
     "experienceTitle": "Selected experience",
     "work": [
-      "Headless CMS delivery with Sitecore XM Cloud, Next.js and ASP.NET Core",
+      "Headless CMS delivery with Next.js",
       "React and Angular micro frontends using single-spa and reusable web components",
       "AI customer support workflows with Node.js, SSE, Redis, retries and idempotency"
     ]
@@ -170,7 +170,7 @@
   "projects": {
     "cms": {
       "title": "Headless CMS platform",
-      "body": "Built reusable React components and integrated Sitecore content and .NET APIs. Used static and server rendering, route handling and lazy loading to support delivery and search."
+      "body": "Built reusable React components and connected the frontend to CMS content and backend APIs. Used static and server rendering, route handling and lazy loading to support delivery and search."
     },
     "frontend": {
       "title": "Enterprise micro frontends",

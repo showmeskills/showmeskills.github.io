@@ -6,7 +6,7 @@ import Contact from './Contact'
 import Home from './Home'
 
 const projectStack={
-  cms:'Next.js · Sitecore XM Cloud · ASP.NET Core',
+  cms:'Next.js · React',
   frontend:'React · Angular · single-spa',
   support:'Node.js · SSE · Redis',
 }
