@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Terry Yan · Engineering Studio",
+  "short_name": "Terry Yan",
+  "description": "Engineering notes, projects and AI films",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1216",
+  "theme_color": "#0b1216",
+  "icons": [
+    {"src":"icons/ty-192.webp","sizes":"192x192","type":"image/webp","purpose":"any"},
+    {"src":"icons/ty-512.webp","sizes":"512x512","type":"image/webp","purpose":"any"},
+    {"src":"icons/ty-maskable.webp","sizes":"512x512","type":"image/webp","purpose":"maskable"}
+  ]
+}

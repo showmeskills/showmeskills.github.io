@@ -1,0 +1,31 @@
+import '@fontsource-variable/manrope'
+import '@phosphor-icons/web/regular'
+import '../styles/site.css'
+import '../styles/studio.css'
+import {base,localized} from '@/site.mjs'
+import {dictionary,locales} from '@/i18n/dictionaries.mjs'
+import SiteHeader from './SiteHeader'
+import {PwaBoot} from './Pwa'
+import {automaticTheme,readThemePreference} from './theme.mjs'
+const themeInit=`document.documentElement.dataset.theme=(${readThemePreference.toString()})()??(${automaticTheme.toString()})()`
+export default function SiteDocument({locale,page='/',children}) {
+  const {site,nav}=dictionary(locale)
+  const languages=Object.entries(locales).map(([id,{tag,short,label}])=>({id,tag,short,label}))
+  return <html lang={locales[locale].tag} suppressHydrationWarning>
+    <head><script dangerouslySetInnerHTML={{__html:themeInit}} /></head>
+    <body>
+      <a className="skip" href="#main">{site.skip}</a>
+      <SiteHeader base={base} locale={locale} page={page} site={site} nav={nav} languages={languages} />
+      <div className="studio-body">
+        <main id="main">{children}</main>
+        <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a></footer>
+      </div>
+      <PwaBoot base={base} />
+      <div className="site-toast" id="site-toast">
+        <i className="ph" aria-hidden="true" hidden />
+        <p role="status" aria-atomic="true"></p>
+        <button type="button" aria-label={site.close} hidden><i className="ph ph-x" aria-hidden="true" /></button>
+      </div>
+    </body>
+  </html>
+}

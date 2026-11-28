@@ -1,0 +1,205 @@
+{
+  "site": {
+    "title": "Terry Yan | Engineering Portfolio",
+    "description": "Engineering notes and selected work on web architecture, real-time messaging and applied AI.",
+    "name": "Terry Yan",
+    "studio": "Engineering Studio",
+    "location": "Sydney, Australia",
+    "skip": "Skip to content",
+    "nav": "Main navigation",
+    "menu": "Menu",
+    "language": "Language",
+    "chooseLanguage": "Choose a language",
+    "close": "Close",
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode",
+    "install": "Install app",
+    "notFound": "Page not found",
+    "backHome": "Back home",
+    "offlineTitle": "You’re offline",
+    "offlineBody": "This page needs a connection or hasn’t been saved on this device yet.",
+    "retry": "Try again",
+    "allWriting": "All writing",
+    "rssTitle": "Terry Yan · Writing",
+    "theme": "Theme",
+    "automaticTheme": "Switch automatically by local time"
+  },
+  "nav": {
+    "writing": "Writing",
+    "projects": "Projects",
+    "films": "AI Films",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy"
+  },
+  "home": {
+    "headline": "Interfaces, systems, and applied AI",
+    "intro": "I’m Terry Yan, a full-stack engineer in Sydney. I build web products, real-time systems, and AI applications with React, Go, and Python.",
+    "explore": "Explore projects",
+    "featured": "Featured project",
+    "projectTitle": "AI support workflow",
+    "projectIntro": "Streaming replies with SSE, idempotent delivery, and bounded retries for customer support.",
+    "viewProject": "View project",
+    "filmLabel": "Film concept",
+    "filmTitle": "The Last Message",
+    "filmIntro": "A science fiction visual experiment set in a silent relay station.",
+    "contactTitle": "Ask Terry",
+    "contactIntro": "Ask my AI representative about my work, or leave me a message.",
+    "contactAction": "Start a conversation"
+  },
+  "pages": {
+    "writing": {
+      "title": "Writing",
+      "description": "Engineering notes on the systems behind the interface."
+    },
+    "projects": {
+      "title": "Selected projects",
+      "description": "Architecture and delivery work across content platforms, enterprise UI and messaging."
+    },
+    "films": {
+      "title": "AI Films",
+      "description": "Experiments in visual storytelling and generative production."
+    },
+    "about": {
+      "title": "About Terry",
+      "description": "A full-stack engineer working across enterprise web platforms, real-time messaging and AI-assisted development."
+    },
+    "contact": {
+      "title": "Ask Terry",
+      "description": "Ask my multilingual AI representative a question or leave me a message directly."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "How chat, messages and notifications are handled."
+    }
+  },
+  "articles": {
+    "react-angular-micro-frontends": {
+      "title": "Micro frontends with React and Angular",
+      "tag": "Frontend architecture",
+      "intro": "Where to draw the boundaries when more than one framework ships in the same product.",
+      "sections": [
+        [
+          "Keep integration small",
+          "A shell can own navigation, shared authentication state and error boundaries. Product teams can own individual routes and deployments. The smaller the shell contract, the easier it is to upgrade one application without coordinating a release across all of them."
+        ],
+        [
+          "Share contracts before components",
+          "Define route ownership and typed events first. Use web components where they genuinely need to run across frameworks. Keep custom events stable and keep framework state inside the corresponding application."
+        ],
+        [
+          "Migrate in slices",
+          "Start with one route that has few dependencies. Verify deep links, lazy loading, rollback and error recovery before adding routes with shared workflows. Measure how many teams a single release requires before and after the migration."
+        ]
+      ]
+    },
+    "nextjs-headless-cms-seo": {
+      "title": "SEO for a Next.js headless CMS",
+      "tag": "Web performance",
+      "intro": "Make the page content, routes and metadata agree before optimizing rendering.",
+      "sections": [
+        [
+          "Publish a predictable route contract",
+          "Map each published CMS entry to one canonical URL. Make language and slug part of the content model and maintain redirects when authors rename routes. Preview URLs and unpublished content need a separate access path."
+        ],
+        [
+          "Render the answer in HTML",
+          "Return the page heading, body and meaningful internal links with the first HTML response. Choose static rendering for mostly stable pages and server rendering where the content really needs request-time data."
+        ],
+        [
+          "Test what actually ships",
+          "Inspect the deployed response and compare its canonical address with the sitemap. Verify that missing content returns a 404 and that a slow content API cannot leave a blank page marked 200."
+        ]
+      ]
+    },
+    "node-sse-message-delivery": {
+      "title": "Reliable message delivery with Node.js and SSE",
+      "tag": "Real-time systems",
+      "intro": "What changes when the HTTP response stays open and clients can reconnect.",
+      "sections": [
+        [
+          "Give each operation an identity",
+          "Use a stable message ID for each send. Store the accepted operation before a worker starts processing it. Retries should recover the same operation instead of creating multiple assistant replies."
+        ],
+        [
+          "Treat streams as disposable",
+          "The connection can drop while processing continues. Send events with IDs when replay matters and resume from persisted state on reconnection. Use a heartbeat to detect unreachable clients and stop work that no longer needs to run."
+        ],
+        [
+          "Bound retries and concurrency",
+          "Use timeouts, bounded concurrency and a retry schedule with a final failure state. Track time to first event, retry counts and duplicate processing so failures can be diagnosed outside the happy path."
+        ]
+      ]
+    }
+  },
+  "about": {
+    "body": "Based in Sydney, Australia. My work spans frontend architecture, reusable components, content platforms and backend services for messaging.",
+    "skillsTitle": "Tools I work with",
+    "experienceTitle": "Selected experience",
+    "work": [
+      "Headless CMS delivery with Sitecore XM Cloud, Next.js and ASP.NET Core",
+      "React and Angular micro frontends using single-spa and reusable web components",
+      "AI customer support workflows with Node.js, SSE, Redis, retries and idempotency"
+    ]
+  },
+  "film": {
+    "alt": "Astronaut standing beneath a monumental ring surrounded by clouds",
+    "caption": "Concept still · The Last Message",
+    "body": "An isolated explorer follows the trace of a message through a silent relay station. The first concept still explores scale, atmosphere and the use of cold light to guide the eye.",
+    "status": "In development. The finished film and captions will appear here when available."
+  },
+  "privacy": {
+    "chat": "When live AI is enabled, chat text and recent context go to Cloudflare Workers AI to generate a reply. Conversation history stays in the open browser tab during the session.",
+    "messages": "Messages and optional reply emails are stored for up to 30 days. Telegram sends Terry a private notification. If Terry reads the message through the bot, Telegram also processes its contents.",
+    "preview": "The local preview stores test messages locally. When Telegram notifications are enabled, the bot sends Terry a private message reference."
+  },
+  "projects": {
+    "cms": {
+      "title": "Headless CMS platform",
+      "body": "Built reusable React components and integrated Sitecore content and .NET APIs. Used static and server rendering, route handling and lazy loading to support delivery and search."
+    },
+    "frontend": {
+      "title": "Enterprise micro frontends",
+      "body": "Worked on a migration from an Angular application to a micro frontend shell. Built cross-framework components, route guards and resilient error states."
+    },
+    "support": {
+      "title": "AI customer support",
+      "body": "Built APIs for conversations and knowledge retrieval. Streamed replies with SSE and used idempotency, bounded retries and session handling to improve message reliability."
+    }
+  },
+  "contact": {
+    "title": "Ask Terry",
+    "intro": "Ask my multilingual AI representative a question or leave me a message directly.",
+    "verification": "Google reCAPTCHA",
+    "verificationIntro": "Verify before opening the chat or leaving a message.",
+    "verify": "Verify and open",
+    "unavailable": "The contact service is unavailable. You can find Terry on ",
+    "askAI": "Ask AI",
+    "leaveMessage": "Leave a message",
+    "aiRepresentative": "Terry’s AI representative",
+    "aiIntro": "Try a question in your language. Use the separate message form for contact details.",
+    "conversation": "Conversation",
+    "question": "Your question",
+    "placeholder": "What has Terry worked on?",
+    "send": "Send",
+    "leaveTitle": "Leave Terry a message",
+    "message": "Message",
+    "email": "Reply email (optional)",
+    "consent": "Send this message and my optional email to Terry.",
+    "submit": "Submit message"
+  },
+  "contactStatus": {
+    "verificationError": "Verification could not finish. Please try again.",
+    "verificationStart": "Starting verification…",
+    "assistant": "Terry AI",
+    "visitor": "You",
+    "expired": "Your session expired. Verify again to continue.",
+    "waiting": "Waiting for a reply…",
+    "handoff": "You can continue with Leave a message.",
+    "aiUnavailable": "AI is unavailable right now. You can still leave a message.",
+    "submitting": "Submitting message…",
+    "saved": "Message submitted.",
+    "saveError": "Couldn’t submit your message. Please try again.",
+    "verificationReady": "Complete the reCAPTCHA checkbox to open chat."
+  }
+}
