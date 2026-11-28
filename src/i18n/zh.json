@@ -157,15 +157,15 @@
   "analytics": {
     "settings": "统计设置",
     "title": "网站统计",
-    "description": "Google Analytics 统计页面访问和功能使用情况。在澳大利亚，统计 Cookie 默认启用。你可以随时关闭统计。",
-    "decline": "关闭统计",
-    "accept": "允许统计 Cookie"
+    "description": "是否允许使用 Google Analytics 统计页面访问和功能使用情况？你可以随时在页脚更改选择。",
+    "decline": "拒绝统计",
+    "accept": "允许统计"
   },
   "privacy": {
     "chat": "启用真实 AI 模型后，客服会将提问和近期对话发送到 Cloudflare Workers AI 生成回复。当前聊天记录保留在浏览器标签页中。",
     "messages": "你提交的留言和选填邮箱最多保存 30 天。Telegram 向 Terry 发送私人提醒。如果 Terry 通过 Bot 查阅留言，Telegram 也会处理留言内容。",
     "preview": "本地预览会在本机保存测试留言。启用 Telegram 通知后，Bot 会私聊发送留言编号给 Terry。",
-    "analytics": "Google Analytics 会自动衡量页面访问，以及切换语言和成功提交留言等操作。在澳大利亚，统计 Cookie 默认启用。其他地区默认发送无统计 Cookie 的衡量数据，你可以主动允许使用 Cookie。统计事件不包含聊天正文、留言内容、邮箱、验证码或留言编号。你可以在页脚的「统计设置」中关闭统计或更改选择。"
+    "analytics": "在你允许后，Google Analytics 会使用统计 Cookie 衡量页面访问，以及切换语言和成功提交留言等操作。统计事件不包含聊天正文、留言内容、邮箱、验证码或留言编号。当前浏览器会记住你的选择，你可以在页脚的「统计设置」中更改。"
   },
   "projects": {
     "cms": {

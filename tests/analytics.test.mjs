@@ -22,19 +22,21 @@ function setup(host = 'showmeskills.github.io', path = '/zh/contact/?email=secre
   return {analytics: createAnalytics(browser, document), browser, scripts}
 }
 
-test('analytics starts automatically with regional storage defaults', () => {
+test('no saved choice keeps analytics off until explicitly allowed', () => {
   const {analytics, browser, scripts} = setup()
-  analytics.setConsent('default')
-  analytics.setConsent('default')
+  analytics.setConsent(null)
+  analytics.track('project_click')
+  assert.equal(scripts.length, 0)
+  assert.equal(browser.dataLayer, undefined)
+
+  analytics.setConsent('granted')
   assert.equal(scripts.length, 1)
-  const defaults = browser.dataLayer.filter(args => args[0]==='consent' && args[1]==='default')
-  assert.deepEqual(defaults.map(args => [args[2].analytics_storage, args[2].region]), [
-    ['denied', undefined], ['granted', ['AU']],
+  assert.deepEqual(browser.dataLayer.filter(args => args[0]==='consent').map(args => [args[1], args[2]]), [
+    ['default', {analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'}],
+    ['update', {analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'}],
   ])
-  assert.ok(defaults.every(args => args[2].ad_storage==='denied' &&
-    args[2].ad_user_data==='denied' && args[2].ad_personalization==='denied'))
-  assert.equal(browser.dataLayer.filter(args => args[1]==='page_view').length, 1)
-  assert.ok(!browser.dataLayer.some(args => args[1]==='update'))
+  analytics.setConsent(null)
+  assert.equal(browser['ga-disable-G-2KGFTBPQE0'], true)
 })
 
 test('an existing refusal prevents loading and withdrawal stops sending', () => {
@@ -60,7 +62,7 @@ test('an existing refusal prevents loading and withdrawal stops sending', () => 
 
 test('local preview cannot send production events and event names are allowlisted', () => {
   const {analytics, scripts} = setup('localhost')
-  analytics.setConsent('default')
+  analytics.setConsent('granted')
   assert.equal(scripts.length, 0)
   const live = setup()
   live.analytics.setConsent('granted')
@@ -74,12 +76,12 @@ test('local preview cannot send production events and event names are allowliste
 test('same-tab project click survives unloading and is sent once from the destination', () => {
   const storage = new Map()
   const source = setup(undefined, undefined, storage)
-  source.analytics.setConsent('default')
+  source.analytics.setConsent('granted')
   source.analytics.trackNavigation('project_click','/zh/projects/')
   assert.ok(!source.browser.dataLayer.some(args => args[1]==='project_click'))
 
   const destination = setup(undefined, '/zh/projects/', storage)
-  destination.analytics.setConsent('default')
+  destination.analytics.setConsent('granted')
   destination.analytics.flushNavigation()
   destination.analytics.flushNavigation()
   const clicks = destination.browser.dataLayer.filter(args => args[1]==='project_click')
@@ -95,7 +97,7 @@ test('same-tab project click survives unloading and is sent once from the destin
 test('an opted-out destination discards pending navigation clicks', () => {
   const storage = new Map()
   const source = setup(undefined, '/zh/', storage)
-  source.analytics.setConsent('default')
+  source.analytics.setConsent('granted')
   source.analytics.trackNavigation('project_click','/zh/projects/')
   const destination = setup(undefined, '/zh/projects/', storage)
   destination.analytics.setConsent('denied')
@@ -111,12 +113,12 @@ test('film and language clicks survive same-tab navigation with source attributi
   ]) {
     const storage = new Map()
     const source = setup(undefined, '/', storage, 'en')
-    source.analytics.setConsent('default')
+    source.analytics.setConsent('granted')
     source.analytics.trackNavigation(name,path,toLanguage)
     assert.ok(!source.browser.dataLayer.some(args => args[1]===name))
 
     const target = setup(undefined, path, storage, toLanguage ?? 'en')
-    target.analytics.setConsent('default')
+    target.analytics.setConsent('granted')
     target.analytics.flushNavigation()
     target.analytics.flushNavigation()
     const clicks = target.browser.dataLayer.filter(args => args[1]===name)

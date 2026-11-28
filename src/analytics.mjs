@@ -84,13 +84,9 @@ export function createAnalytics(browser, document) {
   }
 
   function setConsent(choice) {
-    if (browser.location.origin !== officialOrigin || choice === consent) return
-    if (choice === 'default' && initialized) {
-      // An explicit Google consent update can't be reset to regional defaults in place.
-      browser.location.reload()
-      return
-    }
-    consent = choice
+    const next = choice === 'granted' ? 'granted' : 'denied'
+    if (browser.location.origin !== officialOrigin || next === consent) return
+    consent = next
     browser[disabledKey] = consent === 'denied'
     if (consent === 'denied') {
       if (initialized) tag('consent', 'update', consentDefaults)
@@ -102,8 +98,7 @@ export function createAnalytics(browser, document) {
     if (!initialized) {
       browser.dataLayer ??= []
       tag('consent', 'default', consentDefaults)
-      tag('consent', 'default', {...consentGranted, region: ['AU']})
-      if (consent === 'granted') tag('consent', 'update', consentGranted)
+      tag('consent', 'update', consentGranted)
       tag('js', new Date())
       tag('config', measurementId, {
         send_page_view: false,
