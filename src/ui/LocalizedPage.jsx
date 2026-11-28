@@ -32,8 +32,10 @@ function pageContent(locale,segments){
 }
 
 export function localizedMetadata({locale,segments}){
-  const {page,path,title,description}=pageContent(locale,segments)
-  return metadataFor(path,locale,page?title+' | Terry Yan':title,description,['privacy','contact'].includes(page))
+  const {page,post,path,copy,title,description}=pageContent(locale,segments)
+  const pageCopy=page&&!post?copy.pages[page]:undefined
+  const searchTitle=page?(pageCopy?.seoTitle??title)+' | '+copy.site.name:title
+  return metadataFor(path,locale,searchTitle,pageCopy?.seoDescription??description,['privacy','contact'].includes(page))
 }
 
 export function LocalizedPage({locale,segments}){
