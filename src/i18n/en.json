@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Terry Yan | Engineering Portfolio",
-    "description": "Engineering notes and selected work on web architecture, real-time messaging and applied AI.",
+    "title": "Terry Yan | Full Stack Developer & AI Developer",
+    "description": "Sydney-based full stack developer building web apps with React, Next.js, Go and Python. Explore Terry Yan’s AI support projects and engineering articles.",
     "name": "Terry Yan",
     "studio": "Engineering Studio",
     "location": "Sydney, Australia",
@@ -50,15 +50,21 @@
   "pages": {
     "writing": {
       "title": "Writing",
-      "description": "Engineering notes on the systems behind the interface."
+      "description": "Engineering notes on the systems behind the interface.",
+      "seoTitle": "React, Next.js & Node.js Engineering Notes",
+      "seoDescription": "Read Terry Yan’s engineering notes on React micro frontends, SEO for a Next.js headless CMS, and reliable message streaming with Node.js and SSE."
     },
     "projects": {
       "title": "Selected projects",
-      "description": "Architecture and delivery work across content platforms, enterprise UI and messaging."
+      "description": "Architecture and delivery work across content platforms, enterprise UI and messaging.",
+      "seoTitle": "AI Support & Full Stack Projects",
+      "seoDescription": "Explore Terry Yan’s AI support work with Node.js, SSE and Redis, a Next.js headless CMS, and a multilingual AI agent that answers questions about his work."
     },
     "films": {
       "title": "AI Films",
-      "description": "Experiments in visual storytelling and generative production."
+      "description": "Experiments in visual storytelling and generative production.",
+      "seoTitle": "AI Film Production & Virtual Character Concepts",
+      "seoDescription": "Explore The Last Message, a sci-fi concept still featuring a virtual character and an experiment in generative AI film production."
     },
     "about": {
       "title": "About Terry",

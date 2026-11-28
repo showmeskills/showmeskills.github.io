@@ -1,7 +1,7 @@
 {
   "site": {
-    "title": "Terry Yan · 工程工作室",
-    "description": "关于前端架构、实时消息和 AI 应用的工程笔记与项目。",
+    "title": "Terry Yan｜全栈开发与 AI 应用开发",
+    "description": "Terry Yan 是悉尼的全栈开发工程师，使用 React、Next.js、Go 和 Python 构建 Web 应用。查看 AI 客服项目和工程文章。",
     "name": "Terry Yan",
     "studio": "工程工作室",
     "location": "澳大利亚悉尼",
@@ -50,15 +50,21 @@
   "pages": {
     "writing": {
       "title": "文章",
-      "description": "记录界面背后的工程实践。"
+      "description": "记录界面背后的工程实践。",
+      "seoTitle": "React、Next.js 与 Node.js 工程文章",
+      "seoDescription": "阅读 Terry Yan 的工程笔记，了解 React 微前端、Next.js 无头 CMS 的 SEO 实践，以及如何用 Node.js 和 SSE 可靠地传输消息。"
     },
     "projects": {
       "title": "精选项目",
-      "description": "覆盖内容平台、企业级界面和消息系统的架构与交付实践。"
+      "description": "覆盖内容平台、企业级界面和消息系统的架构与交付实践。",
+      "seoTitle": "AI 客服与全栈开发项目",
+      "seoDescription": "查看使用 Node.js、SSE 和 Redis 的 AI 客服工作流、Next.js 无头 CMS，以及用于介绍 Terry 项目经历的多语言 AI 智能体。"
     },
     "films": {
       "title": "AI 短剧",
-      "description": "使用生成式工具探索视觉叙事。"
+      "description": "使用生成式工具探索视觉叙事。",
+      "seoTitle": "AI 短剧制作与虚拟角色概念",
+      "seoDescription": "查看科幻短剧《最后一条消息》的概念图，了解虚拟角色与场景如何用于生成式 AI 短剧制作实验。"
     },
     "about": {
       "title": "关于 Terry",
