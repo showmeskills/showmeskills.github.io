@@ -21,9 +21,8 @@ export default function Analytics({copy}) {
     const analytics = analyticsForPage()
     function sync() {
       const saved = readChoice()
-      analytics.setConsent(saved ?? 'denied')
+      analytics.setConsent(saved ?? 'default')
       setChoice(saved)
-      setOpen(saved === null)
     }
     function syncTabs(event) {
       if (event.key === consentKey || event.key === null) sync()

@@ -11,6 +11,7 @@ const consentDefaults = {
   ad_user_data: 'denied',
   ad_personalization: 'denied',
 }
+const consentGranted = {...consentDefaults, analytics_storage: 'granted'}
 
 export function createAnalytics(browser, document) {
   const disabledKey = 'ga-disable-'+measurementId
@@ -23,7 +24,7 @@ export function createAnalytics(browser, document) {
   }
 
   function track(name, toLanguage) {
-    if (consent !== 'granted' || !initialized || !events.has(name)) return
+    if (consent === 'denied' || !initialized || !events.has(name)) return
     const siteLanguage = document.documentElement.lang === 'zh-Hans' ? 'zh-Hans' : 'en'
     const params = {site_language: siteLanguage}
     if (name === 'language_switch' && ['en', 'zh-Hans'].includes(toLanguage)) {
@@ -34,8 +35,13 @@ export function createAnalytics(browser, document) {
 
   function setConsent(choice) {
     if (browser.location.origin !== officialOrigin || choice === consent) return
-    consent = choice === 'granted' ? 'granted' : 'denied'
-    browser[disabledKey] = consent !== 'granted'
+    if (choice === 'default' && initialized) {
+      // An explicit Google consent update can't be reset to regional defaults in place.
+      browser.location.reload()
+      return
+    }
+    consent = choice
+    browser[disabledKey] = consent === 'denied'
     if (consent === 'denied') {
       if (initialized) tag('consent', 'update', consentDefaults)
       for (const name of ['_ga', '_ga_'+measurementId.slice(2)]) {
@@ -43,11 +49,11 @@ export function createAnalytics(browser, document) {
       }
       return
     }
-    const granted = {...consentDefaults, analytics_storage: 'granted'}
     if (!initialized) {
       browser.dataLayer ??= []
       tag('consent', 'default', consentDefaults)
-      tag('consent', 'update', granted)
+      tag('consent', 'default', {...consentGranted, region: ['AU']})
+      if (consent === 'granted') tag('consent', 'update', consentGranted)
       tag('js', new Date())
       tag('config', measurementId, {
         send_page_view: false,
@@ -63,7 +69,7 @@ export function createAnalytics(browser, document) {
       document.head.append(script)
       initialized = true
     } else {
-      tag('consent', 'update', granted)
+      tag('consent', 'update', consentGranted)
     }
     if (!pageViewed) {
       track('page_view')

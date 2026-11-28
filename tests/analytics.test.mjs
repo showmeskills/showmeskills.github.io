@@ -14,7 +14,22 @@ function setup(host = 'showmeskills.github.io') {
   return {analytics: createAnalytics(browser, document), browser, scripts}
 }
 
-test('analytics stays off until consent and stops sending after withdrawal', () => {
+test('analytics starts automatically with regional storage defaults', () => {
+  const {analytics, browser, scripts} = setup()
+  analytics.setConsent('default')
+  analytics.setConsent('default')
+  assert.equal(scripts.length, 1)
+  const defaults = browser.dataLayer.filter(args => args[0]==='consent' && args[1]==='default')
+  assert.deepEqual(defaults.map(args => [args[2].analytics_storage, args[2].region]), [
+    ['denied', undefined], ['granted', ['AU']],
+  ])
+  assert.ok(defaults.every(args => args[2].ad_storage==='denied' &&
+    args[2].ad_user_data==='denied' && args[2].ad_personalization==='denied'))
+  assert.equal(browser.dataLayer.filter(args => args[1]==='page_view').length, 1)
+  assert.ok(!browser.dataLayer.some(args => args[1]==='update'))
+})
+
+test('an existing refusal prevents loading and withdrawal stops sending', () => {
   const {analytics, browser, scripts} = setup()
   analytics.track('message_submit_success')
   analytics.setConsent('denied')
@@ -37,7 +52,7 @@ test('analytics stays off until consent and stops sending after withdrawal', () 
 
 test('local preview cannot send production events and event names are allowlisted', () => {
   const {analytics, scripts} = setup('localhost')
-  analytics.setConsent('granted')
+  analytics.setConsent('default')
   assert.equal(scripts.length, 0)
   const live = setup()
   live.analytics.setConsent('granted')
