@@ -1,10 +1,12 @@
 const measurementId = 'G-2KGFTBPQE0'
 const officialOrigin = 'https://showmeskills.github.io'
 export const consentKey = 'terry-analytics-consent'
-const pendingProjectKey = 'terry-pending-project-click'
-const pendingProjectLifetime = 60_000
+// Keep the storage key for a project click already in flight during a release.
+const pendingNavigationKey = 'terry-pending-project-click'
+const pendingNavigationLifetime = 60_000
+const navigationEvents = new Set(['language_switch', 'project_click', 'ai_film_click'])
 const events = new Set([
-  'page_view', 'language_switch', 'project_click', 'ai_film_click',
+  'page_view', ...navigationEvents,
   'chat_unlocked', 'ai_reply_received', 'message_submit_success',
 ])
 const consentDefaults = {
@@ -25,10 +27,13 @@ export function createAnalytics(browser, document) {
     browser.dataLayer.push(arguments)
   }
 
+  function pageLanguage() {
+    return document.documentElement.lang === 'zh-Hans' ? 'zh-Hans' : 'en'
+  }
+
   function track(name, toLanguage, sourcePage) {
     if (consent === 'denied' || !initialized || !events.has(name)) return
-    const siteLanguage = document.documentElement.lang === 'zh-Hans' ? 'zh-Hans' : 'en'
-    const params = {site_language: siteLanguage}
+    const params = {site_language: sourcePage?.language ?? pageLanguage()}
     if (name === 'language_switch' && ['en', 'zh-Hans'].includes(toLanguage)) {
       params.to_language = toLanguage
     }
@@ -43,34 +48,38 @@ export function createAnalytics(browser, document) {
     return document.querySelector('link[rel="canonical"]')?.href || officialOrigin+'/'
   }
 
-  function trackProjectNavigation(destination) {
-    if (consent === 'denied' || !initialized) return
+  function trackNavigation(name, destination, toLanguage) {
+    if (consent === 'denied' || !initialized || !navigationEvents.has(name)) return
     // Let the destination send the event after the original document unloads.
     try {
-      browser.sessionStorage.setItem(pendingProjectKey, JSON.stringify({
+      browser.sessionStorage.setItem(pendingNavigationKey, JSON.stringify({
+        name,
         destination,
-        expires: Date.now()+pendingProjectLifetime,
+        toLanguage,
+        expires: Date.now()+pendingNavigationLifetime,
+        language: pageLanguage(),
         location: pageLocation(),
         title: document.title,
       }))
     } catch {
-      track('project_click')
+      track(name, toLanguage)
     }
   }
 
-  function flushProjectNavigation() {
+  function flushNavigation() {
     if (browser.location.origin !== officialOrigin) return
     let pending
     try {
-      const raw = browser.sessionStorage.getItem(pendingProjectKey)
+      const raw = browser.sessionStorage.getItem(pendingNavigationKey)
       if (!raw) return
-      browser.sessionStorage.removeItem(pendingProjectKey)
+      browser.sessionStorage.removeItem(pendingNavigationKey)
       pending = JSON.parse(raw)
     } catch {
       return
     }
-    if (pending?.destination===browser.location.pathname && pending.expires>Date.now()) {
-      track('project_click', undefined, pending)
+    const name = pending?.name ?? 'project_click'
+    if (navigationEvents.has(name) && pending?.destination===browser.location.pathname && pending.expires>Date.now()) {
+      track(name, pending.toLanguage, pending)
     }
   }
 
@@ -118,7 +127,7 @@ export function createAnalytics(browser, document) {
     }
   }
 
-  return {setConsent, track, trackProjectNavigation, flushProjectNavigation}
+  return {setConsent, track, trackNavigation, flushNavigation}
 }
 
 let analytics

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {createAnalytics} from '../src/analytics.mjs'
 
-function setup(host = 'showmeskills.github.io', path = '/zh/contact/?email=secret#token', storage = new Map()) {
+function setup(host = 'showmeskills.github.io', path = '/zh/contact/?email=secret#token', storage = new Map(), lang = 'zh-Hans') {
   const scripts = []
   const browser = {
     location: new URL('https://'+host+path),
@@ -13,7 +13,7 @@ function setup(host = 'showmeskills.github.io', path = '/zh/contact/?email=secre
     },
   }
   const document = {
-    documentElement: {lang: 'zh-Hans'},
+    documentElement: {lang},
     title: 'Terry Yan',
     querySelector: () => ({href: browser.location.origin+browser.location.pathname}),
     createElement: () => ({}),
@@ -75,13 +75,13 @@ test('same-tab project click survives unloading and is sent once from the destin
   const storage = new Map()
   const source = setup(undefined, undefined, storage)
   source.analytics.setConsent('default')
-  source.analytics.trackProjectNavigation('/zh/projects/')
+  source.analytics.trackNavigation('project_click','/zh/projects/')
   assert.ok(!source.browser.dataLayer.some(args => args[1]==='project_click'))
 
   const destination = setup(undefined, '/zh/projects/', storage)
   destination.analytics.setConsent('default')
-  destination.analytics.flushProjectNavigation()
-  destination.analytics.flushProjectNavigation()
+  destination.analytics.flushNavigation()
+  destination.analytics.flushNavigation()
   const clicks = destination.browser.dataLayer.filter(args => args[1]==='project_click')
   assert.equal(clicks.length,1)
   assert.deepEqual(clicks[0][2], {
@@ -92,14 +92,41 @@ test('same-tab project click survives unloading and is sent once from the destin
   assert.equal(storage.size,0)
 })
 
-test('an opted-out destination discards pending project clicks', () => {
+test('an opted-out destination discards pending navigation clicks', () => {
   const storage = new Map()
   const source = setup(undefined, '/zh/', storage)
   source.analytics.setConsent('default')
-  source.analytics.trackProjectNavigation('/zh/projects/')
+  source.analytics.trackNavigation('project_click','/zh/projects/')
   const destination = setup(undefined, '/zh/projects/', storage)
   destination.analytics.setConsent('denied')
-  destination.analytics.flushProjectNavigation()
+  destination.analytics.flushNavigation()
   assert.equal(storage.size,0)
   assert.equal(destination.browser.dataLayer,undefined)
+})
+
+test('film and language clicks survive same-tab navigation with source attribution', () => {
+  for (const {name,path,toLanguage} of [
+    {name:'ai_film_click',path:'/films/'},
+    {name:'language_switch',path:'/zh/',toLanguage:'zh-Hans'},
+  ]) {
+    const storage = new Map()
+    const source = setup(undefined, '/', storage, 'en')
+    source.analytics.setConsent('default')
+    source.analytics.trackNavigation(name,path,toLanguage)
+    assert.ok(!source.browser.dataLayer.some(args => args[1]===name))
+
+    const target = setup(undefined, path, storage, toLanguage ?? 'en')
+    target.analytics.setConsent('default')
+    target.analytics.flushNavigation()
+    target.analytics.flushNavigation()
+    const clicks = target.browser.dataLayer.filter(args => args[1]===name)
+    assert.equal(clicks.length,1,name)
+    assert.deepEqual(clicks[0][2], {
+      site_language:'en',
+      ...(toLanguage && {to_language:toLanguage}),
+      page_location:'https://showmeskills.github.io/',
+      page_title:'Terry Yan',
+    })
+    assert.equal(storage.size,0)
+  }
 })

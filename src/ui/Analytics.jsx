@@ -22,7 +22,7 @@ export default function Analytics({copy}) {
     function sync() {
       const saved = readChoice()
       analytics.setConsent(saved ?? 'default')
-      analytics.flushProjectNavigation()
+      analytics.flushNavigation()
       setChoice(saved)
     }
     function syncTabs(event) {
@@ -32,17 +32,14 @@ export default function Analytics({copy}) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!link || link.origin !== location.origin) return
       const route = link.pathname.replace(/^\/zh(?=\/)/,'')
-      if (link.hreflang && link.hreflang !== document.documentElement.lang) {
-        analytics.track('language_switch',link.hreflang)
-      } else if (route === '/projects/') {
-        const sameTab = !event.defaultPrevented && event.button===0 &&
-          !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
-          (!link.target || link.target==='_self') && !link.hasAttribute('download')
-        if (sameTab) analytics.trackProjectNavigation(link.pathname)
-        else analytics.track('project_click')
-      } else if (route === '/films/') {
-        analytics.track('ai_film_click')
-      }
+      const toLanguage = link.hreflang && link.hreflang !== document.documentElement.lang ? link.hreflang : undefined
+      const name = toLanguage ? 'language_switch' : {'/projects/':'project_click','/films/':'ai_film_click'}[route]
+      if (!name) return
+      const sameTab = !event.defaultPrevented && event.button===0 &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+        (!link.target || link.target==='_self') && !link.hasAttribute('download')
+      if (sameTab) analytics.trackNavigation(name,link.pathname,toLanguage)
+      else analytics.track(name,toLanguage)
     }
     sync()
     setReady(true)
