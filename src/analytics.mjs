@@ -1,6 +1,8 @@
 const measurementId = 'G-2KGFTBPQE0'
 const officialOrigin = 'https://showmeskills.github.io'
 export const consentKey = 'terry-analytics-consent'
+const pendingProjectKey = 'terry-pending-project-click'
+const pendingProjectLifetime = 60_000
 const events = new Set([
   'page_view', 'language_switch', 'project_click', 'ai_film_click',
   'chat_unlocked', 'ai_reply_received', 'message_submit_success',
@@ -23,14 +25,53 @@ export function createAnalytics(browser, document) {
     browser.dataLayer.push(arguments)
   }
 
-  function track(name, toLanguage) {
+  function track(name, toLanguage, sourcePage) {
     if (consent === 'denied' || !initialized || !events.has(name)) return
     const siteLanguage = document.documentElement.lang === 'zh-Hans' ? 'zh-Hans' : 'en'
     const params = {site_language: siteLanguage}
     if (name === 'language_switch' && ['en', 'zh-Hans'].includes(toLanguage)) {
       params.to_language = toLanguage
     }
+    if (sourcePage) {
+      params.page_location = sourcePage.location
+      params.page_title = sourcePage.title
+    }
     tag('event', name, params)
+  }
+
+  function pageLocation() {
+    return document.querySelector('link[rel="canonical"]')?.href || officialOrigin+'/'
+  }
+
+  function trackProjectNavigation(destination) {
+    if (consent === 'denied' || !initialized) return
+    // Let the destination send the event after the original document unloads.
+    try {
+      browser.sessionStorage.setItem(pendingProjectKey, JSON.stringify({
+        destination,
+        expires: Date.now()+pendingProjectLifetime,
+        location: pageLocation(),
+        title: document.title,
+      }))
+    } catch {
+      track('project_click')
+    }
+  }
+
+  function flushProjectNavigation() {
+    if (browser.location.origin !== officialOrigin) return
+    let pending
+    try {
+      const raw = browser.sessionStorage.getItem(pendingProjectKey)
+      if (!raw) return
+      browser.sessionStorage.removeItem(pendingProjectKey)
+      pending = JSON.parse(raw)
+    } catch {
+      return
+    }
+    if (pending?.destination===browser.location.pathname && pending.expires>Date.now()) {
+      track('project_click', undefined, pending)
+    }
   }
 
   function setConsent(choice) {
@@ -60,7 +101,7 @@ export function createAnalytics(browser, document) {
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_domain: 'none',
-        page_location: document.querySelector('link[rel="canonical"]')?.href || officialOrigin+'/',
+        page_location: pageLocation(),
         page_referrer: '',
       })
       const script = document.createElement('script')
@@ -77,7 +118,7 @@ export function createAnalytics(browser, document) {
     }
   }
 
-  return {setConsent, track}
+  return {setConsent, track, trackProjectNavigation, flushProjectNavigation}
 }
 
 let analytics

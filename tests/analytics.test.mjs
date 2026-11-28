@@ -2,12 +2,20 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {createAnalytics} from '../src/analytics.mjs'
 
-function setup(host = 'showmeskills.github.io') {
+function setup(host = 'showmeskills.github.io', path = '/zh/contact/?email=secret#token', storage = new Map()) {
   const scripts = []
-  const browser = {location: new URL('https://'+host+'/zh/contact/?email=secret#token')}
+  const browser = {
+    location: new URL('https://'+host+path),
+    sessionStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key,value) => storage.set(key,value),
+      removeItem: key => storage.delete(key),
+    },
+  }
   const document = {
     documentElement: {lang: 'zh-Hans'},
-    querySelector: () => ({href: 'https://showmeskills.github.io/zh/contact/'}),
+    title: 'Terry Yan',
+    querySelector: () => ({href: browser.location.origin+browser.location.pathname}),
     createElement: () => ({}),
     head: {append: script => scripts.push(script)},
   }
@@ -61,4 +69,37 @@ test('local preview cannot send production events and event names are allowliste
   const events = live.browser.dataLayer.filter(args => args[0]==='event')
   assert.deepEqual(events.map(args => args[1]), ['page_view', 'language_switch'])
   assert.deepEqual(events[1][2], {site_language: 'zh-Hans', to_language: 'en'})
+})
+
+test('same-tab project click survives unloading and is sent once from the destination', () => {
+  const storage = new Map()
+  const source = setup(undefined, undefined, storage)
+  source.analytics.setConsent('default')
+  source.analytics.trackProjectNavigation('/zh/projects/')
+  assert.ok(!source.browser.dataLayer.some(args => args[1]==='project_click'))
+
+  const destination = setup(undefined, '/zh/projects/', storage)
+  destination.analytics.setConsent('default')
+  destination.analytics.flushProjectNavigation()
+  destination.analytics.flushProjectNavigation()
+  const clicks = destination.browser.dataLayer.filter(args => args[1]==='project_click')
+  assert.equal(clicks.length,1)
+  assert.deepEqual(clicks[0][2], {
+    site_language: 'zh-Hans',
+    page_location: 'https://showmeskills.github.io/zh/contact/',
+    page_title: 'Terry Yan',
+  })
+  assert.equal(storage.size,0)
+})
+
+test('an opted-out destination discards pending project clicks', () => {
+  const storage = new Map()
+  const source = setup(undefined, '/zh/', storage)
+  source.analytics.setConsent('default')
+  source.analytics.trackProjectNavigation('/zh/projects/')
+  const destination = setup(undefined, '/zh/projects/', storage)
+  destination.analytics.setConsent('denied')
+  destination.analytics.flushProjectNavigation()
+  assert.equal(storage.size,0)
+  assert.equal(destination.browser.dataLayer,undefined)
 })

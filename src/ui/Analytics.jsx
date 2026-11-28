@@ -22,6 +22,7 @@ export default function Analytics({copy}) {
     function sync() {
       const saved = readChoice()
       analytics.setConsent(saved ?? 'default')
+      analytics.flushProjectNavigation()
       setChoice(saved)
     }
     function syncTabs(event) {
@@ -34,7 +35,11 @@ export default function Analytics({copy}) {
       if (link.hreflang && link.hreflang !== document.documentElement.lang) {
         analytics.track('language_switch',link.hreflang)
       } else if (route === '/projects/') {
-        analytics.track('project_click')
+        const sameTab = !event.defaultPrevented && event.button===0 &&
+          !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+          (!link.target || link.target==='_self') && !link.hasAttribute('download')
+        if (sameTab) analytics.trackProjectNavigation(link.pathname)
+        else analytics.track('project_click')
       } else if (route === '/films/') {
         analytics.track('ai_film_click')
       }
