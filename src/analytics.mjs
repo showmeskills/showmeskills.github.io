@@ -6,7 +6,7 @@ const pendingNavigationKey = 'terry-pending-project-click'
 const pendingNavigationLifetime = 60_000
 const navigationEvents = new Set(['language_switch', 'project_click', 'ai_film_click'])
 const events = new Set([
-  'page_view', ...navigationEvents,
+  ...navigationEvents,
   'chat_unlocked', 'ai_reply_received', 'message_submit_success',
 ])
 const consentDefaults = {
@@ -21,7 +21,6 @@ export function createAnalytics(browser, document) {
   const disabledKey = 'ga-disable-'+measurementId
   let consent = 'denied'
   let initialized = false
-  let pageViewed = false
 
   function tag() {
     browser.dataLayer.push(arguments)
@@ -98,27 +97,27 @@ export function createAnalytics(browser, document) {
     if (!initialized) {
       browser.dataLayer ??= []
       tag('consent', 'default', consentDefaults)
+      // Apply this before the Google tag starts so automatic and manual page views cannot overlap.
+      tag('set', {
+        send_page_view: false,
+        page_location: pageLocation(),
+        page_referrer: '',
+      })
       tag('consent', 'update', consentGranted)
       tag('js', new Date())
       tag('config', measurementId, {
-        send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false,
         cookie_domain: 'none',
-        page_location: pageLocation(),
-        page_referrer: '',
       })
       const script = document.createElement('script')
       script.async = true
       script.src = 'https://www.googletagmanager.com/gtag/js?id='+measurementId
       document.head.append(script)
       initialized = true
+      tag('event', 'page_view', {site_language: pageLanguage()})
     } else {
       tag('consent', 'update', consentGranted)
-    }
-    if (!pageViewed) {
-      track('page_view')
-      pageViewed = true
     }
   }
 

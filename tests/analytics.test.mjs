@@ -39,6 +39,27 @@ test('no saved choice keeps analytics off until explicitly allowed', () => {
   assert.equal(browser['ga-disable-G-2KGFTBPQE0'], true)
 })
 
+test('each consented document disables automatic page views before sending one explicit view', () => {
+  for (const path of ['/?test=discard#discard', '/projects/?test=discard#discard']) {
+    const {analytics, browser, scripts} = setup(undefined, path, undefined, 'en')
+    analytics.setConsent('granted')
+    analytics.setConsent('denied')
+    analytics.setConsent('granted')
+    analytics.track('page_view')
+
+    assert.equal(scripts.length, 1)
+    const configs = browser.dataLayer.filter(args => args[0]==='config')
+    assert.equal(configs.length, 1)
+    const page = browser.dataLayer.find(args => args[0]==='set')
+    assert.equal(page?.[1].send_page_view, false)
+    assert.ok(browser.dataLayer.indexOf(page)<browser.dataLayer.findIndex(args => args[0]==='js'))
+    assert.equal(page[1].page_location, browser.location.origin+browser.location.pathname)
+    const views = browser.dataLayer.filter(args => args[0]==='event' && args[1]==='page_view')
+    assert.equal(views.length, 1)
+    assert.deepEqual(views[0][2], {site_language: 'en'})
+  }
+})
+
 test('an existing refusal prevents loading and withdrawal stops sending', () => {
   const {analytics, browser, scripts} = setup()
   analytics.track('message_submit_success')
