@@ -143,7 +143,7 @@
     "skillsTitle": "技术栈",
     "experienceTitle": "工作方向",
     "work": [
-      "Sitecore XM Cloud、Next.js 和 ASP.NET Core 无头 CMS 内容交付",
+      "使用 Next.js 交付无头 CMS 内容",
       "基于 single-spa 和可复用 Web Components 的 React 与 Angular 微前端",
       "使用 Node.js、SSE、Redis、有限重试和消息去重的 AI 客服工作流"
     ]
@@ -170,7 +170,7 @@
   "projects": {
     "cms": {
       "title": "无头 CMS 平台",
-      "body": "构建可复用的 React 组件，接入 Sitecore 内容与 .NET API，并通过静态生成、服务端渲染和懒加载支持内容交付与搜索。"
+      "body": "构建可复用的 React 组件，对接 CMS 内容和后端 API，并通过静态生成、服务端渲染和懒加载支持内容交付与搜索。"
     },
     "frontend": {
       "title": "企业级微前端",
