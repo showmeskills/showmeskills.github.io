@@ -1,4 +1,5 @@
 import {dismissToast,showToast} from './ui/toast'
+import {track} from './analytics.mjs'
 type Captcha={render:(target:HTMLElement,options:Record<string,unknown>)=>number,reset:(id:number)=>void}
 type CaptchaConfig={provider:'recaptcha',siteKey:string}
 type ChatMessage={role:'user'|'assistant',content:string}
@@ -60,6 +61,7 @@ function openChat() {
   element('contact-panel').hidden=false
   status.textContent=''
   element('question').focus()
+  track('chat_unlocked')
 }
 function verificationError() {
   // Ignore widget callbacks once the challenge has ended or a Go session is open.
@@ -135,6 +137,7 @@ chatForm.addEventListener('submit',async event=>{
     const result=await request('/api/chat',{question,history:history.slice(-6)},55000)
     const reply:ChatMessage={role:'assistant',content:result.reply}
     appendChatBubble(reply)
+    track('ai_reply_received')
     history.push(sent,reply)
     chatFeedback.textContent=result.suggestHandoff?contactStatus.handoff:''
   } catch (error) {
@@ -164,6 +167,7 @@ messageForm.addEventListener('submit',async event=>{
     await request('/api/messages',payload)
     status.textContent=''
     showToast('success',contactStatus.saved)
+    track('message_submit_success')
     messageForm.reset()
     submissionId=undefined
   } catch(error) {
