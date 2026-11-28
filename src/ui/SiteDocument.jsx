@@ -5,11 +5,12 @@ import '../styles/studio.css'
 import {base,localized} from '@/site.mjs'
 import {dictionary,locales} from '@/i18n/dictionaries.mjs'
 import SiteHeader from './SiteHeader'
+import Analytics from './Analytics'
 import {PwaBoot} from './Pwa'
 import {automaticTheme,readThemePreference} from './theme.mjs'
 const themeInit=`document.documentElement.dataset.theme=(${readThemePreference.toString()})()??(${automaticTheme.toString()})()`
 export default function SiteDocument({locale,page='/',children}) {
-  const {site,nav}=dictionary(locale)
+  const {site,nav,analytics}=dictionary(locale)
   const languages=Object.entries(locales).map(([id,{tag,short,label}])=>({id,tag,short,label}))
   return <html lang={locales[locale].tag} suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{__html:themeInit}} /></head>
@@ -18,7 +19,7 @@ export default function SiteDocument({locale,page='/',children}) {
       <SiteHeader base={base} locale={locale} page={page} site={site} nav={nav} languages={languages} />
       <div className="studio-body">
         <main id="main">{children}</main>
-        <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a></footer>
+        <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a><Analytics copy={analytics} /></footer>
       </div>
       <PwaBoot base={base} />
       <div className="site-toast" id="site-toast">

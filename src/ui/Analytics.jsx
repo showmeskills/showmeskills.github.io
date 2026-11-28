@@ -1,0 +1,79 @@
+'use client'
+import {useEffect,useRef,useState} from 'react'
+import {analyticsForPage,consentKey} from '../analytics.mjs'
+
+function readChoice() {
+  try {
+    const choice = localStorage.getItem(consentKey)
+    if (choice === 'granted' || choice === 'denied') return choice
+  } catch {}
+  return null
+}
+
+export default function Analytics({copy}) {
+  const [ready,setReady] = useState(false)
+  const [open,setOpen] = useState(false)
+  const [choice,setChoice] = useState(null)
+  const heading = useRef(null)
+  const settings = useRef(null)
+
+  useEffect(()=>{
+    const analytics = analyticsForPage()
+    function sync() {
+      const saved = readChoice()
+      analytics.setConsent(saved ?? 'denied')
+      setChoice(saved)
+      setOpen(saved === null)
+    }
+    function syncTabs(event) {
+      if (event.key === consentKey || event.key === null) sync()
+    }
+    function trackNavigation(event) {
+      const link = event.target instanceof Element ? event.target.closest('a[href]') : null
+      if (!link || link.origin !== location.origin) return
+      const route = link.pathname.replace(/^\/zh(?=\/)/,'')
+      if (link.hreflang && link.hreflang !== document.documentElement.lang) {
+        analytics.track('language_switch',link.hreflang)
+      } else if (route === '/projects/') {
+        analytics.track('project_click')
+      } else if (route === '/films/') {
+        analytics.track('ai_film_click')
+      }
+    }
+    sync()
+    setReady(true)
+    window.addEventListener('storage',syncTabs)
+    window.addEventListener('pageshow',sync)
+    document.addEventListener('click',trackNavigation)
+    return ()=>{
+      window.removeEventListener('storage',syncTabs)
+      window.removeEventListener('pageshow',sync)
+      document.removeEventListener('click',trackNavigation)
+    }
+  },[])
+
+  function select(next) {
+    try { localStorage.setItem(consentKey,next) } catch {}
+    analyticsForPage().setConsent(next)
+    setChoice(next)
+    setOpen(false)
+    settings.current?.focus()
+  }
+
+  if (!ready) return null
+  return <>
+    <button ref={settings} className="analytics-settings" type="button" aria-expanded={open}
+      aria-controls="analytics-preferences" onClick={()=>{
+        if (!open) requestAnimationFrame(()=>heading.current?.focus())
+        setOpen(!open)
+      }}>{copy.settings}</button>
+    <section id="analytics-preferences" className="analytics-preferences" hidden={!open} aria-labelledby="analytics-title">
+      <h2 id="analytics-title" tabIndex={-1} ref={heading}>{copy.title}</h2>
+      <p>{copy.description}</p>
+      <div>
+        <button className="secondary" aria-pressed={choice==='denied'} type="button" onClick={()=>select('denied')}>{copy.decline}</button>
+        <button className="secondary" aria-pressed={choice==='granted'} type="button" onClick={()=>select('granted')}>{copy.accept}</button>
+      </div>
+    </section>
+  </>
+}

@@ -64,6 +64,6 @@ export function LocalizedPage({locale,segments}){
       <div className="prose"><h2>{copy.home.filmTitle}</h2><p>{copy.film.body}</p><p>{copy.film.status}</p></div></>}
     {page==='about'&&<><p>{copy.about.body}</p><h2>{copy.about.skillsTitle}</h2><p>{publicProfile.skills.join(' · ')}</p>
       <h2>{copy.about.experienceTitle}</h2><ul>{copy.about.work.map(item=><li key={item}>{item}</li>)}</ul></>}
-    {page==='privacy'&&<><p>{copy.privacy.chat}</p><p>{copy.privacy.messages}</p><p>{copy.privacy.preview}</p></>}
+    {page==='privacy'&&<><p>{copy.privacy.chat}</p><p>{copy.privacy.messages}</p><p>{copy.privacy.analytics}</p><p>{copy.privacy.preview}</p></>}
   </section>
 }
