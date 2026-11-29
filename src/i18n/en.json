@@ -28,7 +28,7 @@
   "nav": {
     "writing": "Writing",
     "projects": "Projects",
-    "films": "AI Films",
+    "films": "AI Videos",
     "about": "About",
     "contact": "Contact & Partnerships",
     "privacy": "Privacy"
@@ -40,7 +40,6 @@
     "previousSlide": "Previous slide",
     "nextSlide": "Next slide",
     "viewProject": "View project",
-    "filmTitle": "The Last Message",
     "sponsorTitle": "Build AI products together",
     "sponsorIntro": "Let’s partner to build products powered by custom AI agents.",
     "sponsorAction": "Explore a partnership"
@@ -70,10 +69,10 @@
       "seoDescription": "Explore With U, an AI companion chat design case, alongside headless CMS and enterprise micro frontend projects."
     },
     "films": {
-      "title": "AI Films",
+      "title": "AI Videos",
       "description": "Experiments in visual storytelling and generative production.",
-      "seoTitle": "AI Film Production & Virtual Character Concepts",
-      "seoDescription": "Explore The Last Message, a sci-fi concept still featuring a virtual character and an experiment in generative AI film production."
+      "seoTitle": "AI Videos · How AI Became Part of Everyday Work",
+      "seoDescription": "Watch Terry’s short film about AI in everyday work and read the full transcript."
     },
     "about": {
       "title": "About Terry",
@@ -160,11 +159,24 @@
       "Custom AI agent architecture using Node.js, SSE, and Redis, with bounded retries and message deduplication"
     ]
   },
-  "film": {
-    "alt": "Astronaut standing beneath a monumental ring surrounded by clouds",
-    "caption": "Concept still · The Last Message",
-    "body": "An isolated explorer follows the trace of a message through a silent relay station. The first concept still explores scale, atmosphere and the use of cold light to guide the eye.",
-    "status": "In development. The finished film and captions will appear here when available."
+  "speech": {
+    "title": "How AI became part of everyday work",
+    "description": "Terry introduces himself and his work. The narration uses AI-generated speech based on his own recording.",
+    "playerLabel": "Play the English film",
+    "enableSoundLabel": "Turn on sound",
+    "restartLabel": "Play from start",
+    "transcriptLabel": "Read the full transcript",
+    "transcript": [
+      "One of the biggest changes in AI is how often we use it at work. It can translate an email, turn a meeting into notes, or give you a prototype you can click through and test.",
+      "For businesses, those time savings can add up. Taking hours out of repetitive work can make a real difference to costs.",
+      "But what happens once people start using that prototype? If ten thousand people are online at once, can their messages still get through on time?",
+      "I’m Terry. I’ve worked on distributed systems that supported ten thousand concurrent users. I also design custom AI agents.",
+      "I’ve spent nearly eight years building web front ends. I’ve helped modernize enterprise apps so older pages could run alongside new modules. I’ve also built web platforms where teams can update content separately from the pages that display it.",
+      "I’ve built AI chat that draws on a company knowledge base and streams answers as they’re generated. I’ve also handled dropped connections and duplicate messages.",
+      "In the design for With U, you can create an AI companion. It can send a voice reply and pick up your conversation the next time you open the app.",
+      "I’m also interested in making short videos with AI. I’d like to see how we can tell the story of a product in a way that keeps people watching.",
+      "If you have an AI product you’d like to build, let’s talk."
+    ]
   },
   "analytics": {
     "settings": "Analytics settings",
