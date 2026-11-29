@@ -10,7 +10,7 @@ import {PwaBoot} from './Pwa'
 import {automaticTheme,readThemePreference} from './theme.mjs'
 const themeInit=`document.documentElement.dataset.theme=(${readThemePreference.toString()})()??(${automaticTheme.toString()})()`
 const themeCanvas=`
-  :root{--day-bg:#f5f3ed;--night-bg:#0b1216;--bg:var(--day-bg);background:var(--bg)}
+  :root{--day-bg:#f5f3ed;--night-bg:#141319;--bg:var(--day-bg);background:var(--bg)}
   :root[data-theme=dark]{--bg:var(--night-bg)}
   @media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:var(--night-bg)}}
 `
@@ -25,10 +25,8 @@ export default function SiteDocument({locale,page='/',children}) {
     <body>
       <a className="skip" href="#main">{site.skip}</a>
       <SiteHeader base={base} locale={locale} page={page} site={site} nav={nav} languages={languages} />
-      <div className="studio-body">
-        <main id="main">{children}</main>
-        <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a><Analytics copy={analytics} /></footer>
-      </div>
+      <main id="main">{children}</main>
+      <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a><Analytics copy={analytics} /></footer>
       <PwaBoot base={base} />
       <div className="site-toast" id="site-toast">
         <i className="ph" aria-hidden="true" hidden />

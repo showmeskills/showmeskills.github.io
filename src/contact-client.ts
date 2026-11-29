@@ -15,6 +15,7 @@ const messageForm=element<HTMLFormElement>('message-form')
 const messageButton=element<HTMLButtonElement>('show-message')
 const chatButton=element<HTMLButtonElement>('show-chat')
 const history:ChatMessage[]=[]
+let messageSelected=new URLSearchParams(window.location.search).get('tab')==='message'
 let token=''
 let widget:number|undefined
 let captchaScript:Promise<Captcha>|undefined
@@ -56,11 +57,11 @@ async function request(path:string, body:object, timeout=15000) {
   if(!response.ok) throw new Error(payload.error)
   return payload
 }
-function openChat() {
+function openContact() {
   element('verification').hidden=true
   element('contact-panel').hidden=false
   status.textContent=''
-  element('question').focus()
+  selectPanel(messageSelected)
   track('chat_unlocked')
 }
 function verificationError() {
@@ -75,7 +76,7 @@ verify?.addEventListener('click',async()=>{
   try {
     const config=captchaConfig ??= await fetchCaptchaConfig()
     const complete=async (challengeToken:string)=>{
-      try {token=(await request('/api/session',{challengeToken})).token;openChat()}
+      try {token=(await request('/api/session',{challengeToken})).token;openContact()}
       catch {verificationError()}
     }
     const instance=await loadCaptcha()
@@ -90,6 +91,7 @@ verify?.addEventListener('click',async()=>{
   } catch {verificationError()}
 })
 function selectPanel(message:boolean) {
+  messageSelected=message
   messageButton.setAttribute('aria-pressed',String(message))
   chatButton.setAttribute('aria-pressed',String(!message))
   element('chat-panel').hidden=message

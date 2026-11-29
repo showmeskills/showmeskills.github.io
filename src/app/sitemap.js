@@ -7,7 +7,7 @@ export default function sitemap(){
     ...Object.keys(articles).map(slug=>'/writing/'+slug+'/')]
   return paths.flatMap(path=>{
     const versions=Object.entries(locales).map(([locale,{tag}])=>[tag,absolute(localized(path,locale))])
-    const languages={...Object.fromEntries(versions),'x-default':absolute(path)}
+    const languages={...Object.fromEntries(versions),'x-default':absolute(localized(path,'en'))}
     return versions.map(([,url])=>({url,alternates:{languages}}))
   })
 }

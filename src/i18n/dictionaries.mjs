@@ -15,6 +15,6 @@ export const pagePath=segments=>segments.length?'/'+segments.join('/')+'/':'/'
 export async function resolveRoute(params){
   const {segments=[]}=await params
   const prefix=segments[0]
-  if(prefix==='zh'||(prefix==='en'&&segments.length===1))return {locale:prefix,segments:segments.slice(1)}
+  if(Object.hasOwn(locales,prefix))return {locale:prefix,segments:segments.slice(1)}
   return {locale:'en',segments}
 }

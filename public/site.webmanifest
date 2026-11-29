@@ -3,7 +3,7 @@
   "name": "Terry Yan · Engineering Studio",
   "short_name": "Terry Yan",
   "description": "Engineering notes, projects and AI films",
-  "start_url": "./",
+  "start_url": "./en/",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1216",
