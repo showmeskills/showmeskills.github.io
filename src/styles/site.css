@@ -17,7 +17,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .skip{position:absolute;z-index:10;top:12px;left:12px;transform:translateY(-200%);background:var(--surface);padding:8px 16px}
 .skip:focus{transform:none}
 .icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);cursor:pointer;font-size:19px}
-.mark{display:block;background:var(--action);height:4px;width:37px;content:''}
 h1,h2{letter-spacing:-.05em;line-height:1.08;margin:0}
 h1{font-size:clamp(42px,5vw,76px);font-weight:850}
 .button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:10px 20px;border:1px solid transparent;border-radius:5px;background:var(--action);color:var(--action-ink);font-weight:850;cursor:pointer;text-align:center}
@@ -98,9 +97,9 @@ h1{font-size:clamp(42px,5vw,76px);font-weight:850}
   .chat-feedback[data-loading]::before{animation:chat-wait .8s linear infinite}
   @keyframes chat-wait{to{transform:rotate(1turn)}}
 }
-@media(max-width:860px){
-.shell{width:calc(100% - 40px)}
-}
+@media(max-width:1140px){.shell{width:calc(100% - 64px)}}
+@media(max-width:860px){.shell{width:calc(100% - 40px)}}
+@media(max-width:380px){.shell{width:calc(100% - 28px)}}
 @media(max-width:440px){
 .form-row{grid-template-columns:1fr}
 .form-row .button{justify-self:start}

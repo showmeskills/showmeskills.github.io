@@ -1,5 +1,6 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
+import {base} from '@/site.mjs'
 import {analyticsForPage,consentKey} from '../analytics.mjs'
 
 function readChoice() {
@@ -33,7 +34,7 @@ export default function Analytics({copy}) {
     function trackNavigation(event) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null
       if (!link || link.origin !== location.origin) return
-      const route = link.pathname.replace(/^\/zh(?=\/)/,'')
+      const route = link.pathname.slice(base.length).replace(/^\/(?:en|zh)(?=\/)/,'')
       const toLanguage = link.hreflang && link.hreflang !== document.documentElement.lang ? link.hreflang : undefined
       const name = toLanguage ? 'language_switch' : {'/projects/':'project_click','/films/':'ai_film_click'}[route]
       if (!name) return

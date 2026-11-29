@@ -1,6 +1,6 @@
 export const base = process.env.SITE_BASE || ''
 export const origin = process.env.SITE_URL || 'https://showmeskills.github.io'
-export const localized = (path, locale) => (locale==='zh'?'/zh':'')+path
+export const localized = (path, locale) => '/'+locale+path
 export const absolute = path => new URL(base + path, origin).href
 export function metadataFor(route,locale,title,description,noindex=false) {
   const url=absolute(localized(route,locale))

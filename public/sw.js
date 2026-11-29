@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope)
 const prefix = 'terry-studio:' + scope.pathname + ':'
-const cacheName = prefix + 'v5'
+const cacheName = prefix + 'v6'
 const offline = new URL('offline.html', scope).href
 
 self.addEventListener('install', event => {
@@ -14,7 +14,7 @@ self.addEventListener('activate', event => {
   })())
 })
 function isPublicPage(path) {
-  return path==='en/' || /^(?:zh\/)?(?:$|(?:projects|films|about|privacy|writing(?:\/[a-z0-9-]+)?)\/?)$/.test(path)
+  return /^(?:(?:en|zh)\/)?(?:$|(?:projects|films|about|privacy|writing(?:\/[a-z0-9-]+)?)\/?)$/.test(path)
 }
 function save(event, cache, request, response) {
   if (response.ok && response.type !== 'opaque' && !response.redirected) {
@@ -47,7 +47,7 @@ self.addEventListener('fetch', event => {
     return
   }
   const versioned = path.startsWith('_next/static/')
-  const image = /^(?:architecture|project|film)\.webp$|^icons\/[a-z0-9-]+\.(?:webp|png)$/.test(path)
+  const image = /^(?:architecture|project|film)\.webp$|^(?:icons|igaming|with-u)\/[a-z0-9-]+\.(?:webp|png)$/.test(path)
   if (!versioned && !image) return
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)

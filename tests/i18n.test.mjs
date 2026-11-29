@@ -24,11 +24,33 @@ test('the Chinese feed uses translated titles and matching Chinese article route
   }
 })
 
-test('English is the default homepage and existing article paths retain their languages',async()=>{
+test('English uses /en across the site and old paths still resolve to English',async()=>{
   const {resolveRoute}=await import('../src/i18n/dictionaries.mjs')
+  const {localized}=await import('../src/site.mjs')
+  assert.equal(localized('/', 'en'),'/en/')
+  assert.equal(localized('/projects/', 'en'),'/en/projects/')
+  assert.equal(localized('/projects/', 'zh'),'/zh/projects/')
   assert.deepEqual(await resolveRoute({}),{locale:'en',segments:[]})
   assert.deepEqual(await resolveRoute({segments:['en']}),{locale:'en',segments:[]})
   assert.deepEqual(await resolveRoute({segments:['zh']}),{locale:'zh',segments:[]})
   assert.deepEqual(await resolveRoute({segments:['writing','nextjs-headless-cms-seo']}),{locale:'en',segments:['writing','nextjs-headless-cms-seo']})
+  assert.deepEqual(await resolveRoute({segments:['en','writing','nextjs-headless-cms-seo']}),{locale:'en',segments:['writing','nextjs-headless-cms-seo']})
   assert.deepEqual(await resolveRoute({segments:['zh','writing','nextjs-headless-cms-seo']}),{locale:'zh',segments:['writing','nextjs-headless-cms-seo']})
+})
+
+test('homepage introduction focuses on capabilities and the banner covers real projects in both locales',async()=>{
+  const {featuredProjects}=await import('../src/content/projects.mjs')
+  for(const locale of Object.keys(locales)){
+    const {home,projects}=dictionary(locale)
+    assert.doesNotMatch(home.byline,/terry yan|full[ -]stack|全栈/i)
+    assert.deepEqual(Object.keys(projects).sort(),Object.keys(featuredProjects).sort())
+    for(const [key,project] of Object.entries(projects)){
+      const {icons,screens}=featuredProjects[key]
+      if(screens){
+        assert.deepEqual(Object.keys(project.showcase.screenLabels),screens.map(screen=>screen.id))
+      }else{
+        assert.equal(project.showcase.steps.length,icons.length,key)
+      }
+    }
+  }
 })

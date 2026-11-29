@@ -4,7 +4,8 @@
     "description": "Sydney-based full stack developer building web apps with React, Next.js, Go and Python. Explore Terry Yan’s AI support projects and engineering articles.",
     "name": "Terry Yan",
     "studio": "Engineering Studio",
-    "location": "Sydney, Australia",
+    "location": "Australia",
+    "continueEnglish": "Continue to the English page",
     "skip": "Skip to content",
     "nav": "Main navigation",
     "menu": "Menu",
@@ -29,23 +30,31 @@
     "projects": "Projects",
     "films": "AI Films",
     "about": "About",
-    "contact": "Contact",
+    "contact": "Contact & Partnerships",
     "privacy": "Privacy"
   },
   "home": {
-    "headline": "Interfaces, systems, and applied AI",
-    "intro": "I’m Terry Yan, a full-stack engineer in Sydney. I build web products, real-time systems, and AI applications with React, Go, and Python.",
-    "explore": "Explore projects",
-    "featured": "Featured project",
-    "projectTitle": "AI support workflow",
-    "projectIntro": "Streaming replies with SSE, idempotent delivery, and bounded retries for customer support.",
+    "headline": "Web products, systems, and applied AI.",
+    "byline": "Build distributed systems for 10,000 concurrent users and design custom AI agent architectures.",
+    "carouselLabel": "Featured projects",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
     "viewProject": "View project",
-    "filmLabel": "Film concept",
     "filmTitle": "The Last Message",
-    "filmIntro": "A science fiction visual experiment set in a silent relay station.",
-    "contactTitle": "Ask Terry",
-    "contactIntro": "Ask my AI representative about my work, or leave me a message.",
-    "contactAction": "Start a conversation"
+    "sponsorTitle": "Build AI products together",
+    "sponsorIntro": "Let’s partner to build products powered by custom AI agents.",
+    "sponsorAction": "Explore a partnership"
+  },
+  "igaming": {
+    "heading": "iGaming product references",
+    "pgsoft": {
+      "description": "Game studio catalog and original game presentation.",
+      "alt": "PG SOFT public games page showing the Eureka Legends banner"
+    },
+    "pkgame": {
+      "description": "Operator lobby with game discovery and provider listings.",
+      "alt": "PK.GAME public lobby showing a ranked row of game thumbnails"
+    }
   },
   "pages": {
     "writing": {
@@ -57,8 +66,8 @@
     "projects": {
       "title": "Selected projects",
       "description": "Architecture and delivery work across content platforms, enterprise UI and messaging.",
-      "seoTitle": "AI Support & Full Stack Projects",
-      "seoDescription": "Explore Terry Yan’s AI support work with Node.js, SSE and Redis, a Next.js headless CMS, and a multilingual AI agent that answers questions about his work."
+      "seoTitle": "AI Character Chat & Web Engineering Projects",
+      "seoDescription": "Explore With U, an AI companion chat design case, alongside headless CMS and enterprise micro frontend projects."
     },
     "films": {
       "title": "AI Films",
@@ -71,8 +80,8 @@
       "description": "A full-stack engineer working across enterprise web platforms, real-time messaging and AI-assisted development."
     },
     "contact": {
-      "title": "Ask Terry",
-      "description": "Ask my multilingual AI representative a question or leave me a message directly."
+      "title": "Contact & Partnerships",
+      "description": "Let’s build products with custom AI agents. Ask AI or leave a message."
     },
     "privacy": {
       "title": "Privacy",
@@ -140,12 +149,15 @@
   },
   "about": {
     "body": "Based in Sydney, Australia. My work spans frontend architecture, reusable components, content platforms and backend services for messaging.",
-    "skillsTitle": "Tools I work with",
+    "deliveryTitle": "Scale and delivery",
+    "concurrency": "Supported 10,000 concurrent users with a distributed architecture.",
+    "miniGames": "Delivered multiple types of mini-games across platforms.",
+    "payments": "Integrated multiple payment methods, including virtual currencies, Mastercard, WeChat Pay, and Alipay.",
     "experienceTitle": "Selected experience",
     "work": [
       "Headless CMS delivery with Next.js",
       "React and Angular micro frontends using single-spa and reusable web components",
-      "AI customer support workflows with Node.js, SSE, Redis, retries and idempotency"
+      "Custom AI agent architecture using Node.js, SSE, and Redis, with bounded retries and message deduplication"
     ]
   },
   "film": {
@@ -170,20 +182,51 @@
   "projects": {
     "cms": {
       "title": "Headless CMS platform",
-      "body": "Built reusable React components and connected the frontend to CMS content and backend APIs. Used static and server rendering, route handling and lazy loading to support delivery and search."
+      "body": "Built reusable React components and connected the frontend to CMS content and backend APIs. Used static and server rendering, route handling and lazy loading to support delivery and search.",
+      "showcase": {
+        "summary": "Deliver CMS content with reusable React components and static or server rendering in Next.js.",
+        "diagram": "Content delivery",
+        "steps": [
+          "CMS content",
+          "Next.js rendering",
+          "Published page"
+        ]
+      }
     },
     "frontend": {
       "title": "Enterprise micro frontends",
-      "body": "Worked on a migration from an Angular application to a micro frontend shell. Built cross-framework components, route guards and resilient error states."
+      "body": "Worked on a migration from an Angular application to a micro frontend shell. Built cross-framework components, route guards and resilient error states.",
+      "showcase": {
+        "summary": "Move an Angular application into a micro frontend shell with shared components and route guards.",
+        "diagram": "Micro frontend migration",
+        "steps": [
+          "single-spa shell",
+          "React and Angular",
+          "Shared components"
+        ]
+      }
     },
     "support": {
-      "title": "AI customer support",
-      "body": "Built APIs for conversations and knowledge retrieval. Streamed replies with SSE and used idempotency, bounded retries and session handling to improve message reliability."
+      "title": "AI Character Chat",
+      "body": "With U is an AI companion chat design case, from choosing a character to picking up where a conversation left off.",
+      "highlights": {
+        "home": "Find a character and start chatting.",
+        "create": "Create a companion with a custom name and avatar.",
+        "chat": "Chat by text, get voice replies, and pick up past topics."
+      },
+      "showcase": {
+        "summary": "Discover AI characters, create a personal companion, and pick up conversations across sessions.",
+        "screenLabels": {
+          "home": "Discover characters",
+          "create": "Create a private companion",
+          "chat": "AI character replying"
+        }
+      }
     }
   },
   "contact": {
-    "title": "Ask Terry",
-    "intro": "Ask my multilingual AI representative a question or leave me a message directly.",
+    "title": "Contact & Partnerships",
+    "intro": "Let’s build products with custom AI agents. Ask AI or leave a message.",
     "verification": "Google reCAPTCHA",
     "verificationIntro": "Verify before opening the chat or leaving a message.",
     "verify": "Verify and open",
@@ -205,7 +248,6 @@
   "contactStatus": {
     "verificationError": "Verification could not finish. Please try again.",
     "verificationStart": "Starting verification…",
-    "assistant": "Terry AI",
     "visitor": "You",
     "expired": "Your session expired. Verify again to continue.",
     "waiting": "Waiting for a reply…",

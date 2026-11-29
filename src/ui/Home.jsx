@@ -1,31 +1,61 @@
-import {base,localized} from '@/site.mjs'
-export default function Home({locale,copy}) {
-  const link=path=>base+localized(path,locale)
-  const {home,nav,articles}=copy
-  return <>
-    <section className="studio-hero">
-      <img src={base+'/architecture.webp'} alt="" fetchPriority="high" width="1600" height="1067"/>
-      <div className="studio-hero-copy">
-        <span className="mark" />
-        <h1>{home.headline}</h1>
-        <p>{home.intro}</p>
-        <a className="button" href={link('/projects/')}>{home.explore} <i aria-hidden="true" className="ph ph-arrow-right" /></a>
-      </div>
+import {base, localized} from '@/site.mjs'
+import {featuredProjects} from '@/content/projects.mjs'
+import HomeCarousel from './HomeCarousel'
+
+const productReferences = [
+  {key: 'pgsoft', name: 'PG SOFT', href: 'https://www.pgsoft.com/en/', width: 1001, height: 422},
+  {key: 'pkgame', name: 'PK.GAME', href: 'https://pkgames.co/en', width: 493, height: 208},
+]
+
+export default function Home({locale, copy}) {
+  const link = path => base + localized(path, locale)
+  const {home, nav, articles, projects, igaming} = copy
+  const slides = Object.entries(featuredProjects).map(([key, project]) => ({
+    title: projects[key].title,
+    ...projects[key].showcase,
+    ...project,
+    href: link('/projects/') + '#project-' + key,
+  }))
+
+  return <div className="shell home-page">
+    <HomeCarousel slides={slides} copy={home} locale={locale} />
+    <section className="home-intro">
+      <h1>{home.headline}</h1>
+      <p>{home.byline}</p>
     </section>
-    <div className="studio-grid">
-      <a href={link('/projects/')} className="studio-feature project-feature">
-        <img src={base+'/project.webp'} alt="" width="1200" height="800"/>
-        <div><small>{home.featured}</small><h2>{home.projectTitle}</h2><p>{home.projectIntro}</p><span>{home.viewProject} <i aria-hidden="true" className="ph ph-arrow-right" /></span></div>
-      </a>
-      <a href={link('/films/')} className="studio-feature film-feature">
-        <img src={base+'/film.webp'} alt="" width="1100" height="733"/>
-        <div><small>{home.filmLabel}</small><h2>{home.filmTitle}</h2><p>{home.filmIntro}</p></div>
-      </a>
-      <section className="studio-writing" aria-label={nav.writing}>
-        <h2><a href={link('/writing/')}>{nav.writing}</a></h2>
-        {Object.entries(articles).map(([slug,post])=><a key={slug} href={link('/writing/'+slug+'/')}><i aria-hidden="true" className="ph ph-arrow-up-right"/>{post.title}</a>)}
-      </section>
-      <section className="studio-contact"><div><h2>{home.contactTitle}</h2><p>{home.contactIntro}</p></div><a className="button" href={link('/contact/')}>{home.contactAction} <i aria-hidden="true" className="ph ph-arrow-right" /></a></section>
-    </div>
-  </>
+    <section className="home-writing" aria-labelledby="home-writing-title">
+      <h2 id="home-writing-title"><a href={link('/writing/')}>{nav.writing}</a></h2>
+      <ul>
+        {Object.entries(articles).map(([slug, post])=><li key={slug}>
+          <a href={link('/writing/' + slug + '/')}>
+            <span className="writing-tag">{post.tag}</span>
+            <div><strong>{post.title}</strong><p>{post.intro}</p></div>
+            <i aria-hidden="true" className="ph ph-arrow-up-right" />
+          </a>
+        </li>)}
+      </ul>
+    </section>
+    <section id="sponsorship" className="home-sponsorship" aria-labelledby="home-sponsorship-title">
+      <div>
+        <h2 id="home-sponsorship-title">{home.sponsorTitle}</h2>
+        <p>{home.sponsorIntro}</p>
+      </div>
+      <a className="button" href={link('/contact/') + '?tab=message'}>{home.sponsorAction} <i aria-hidden="true" className="ph ph-arrow-right" /></a>
+    </section>
+    <section className="home-igaming" aria-labelledby="home-igaming-title">
+      <h2 id="home-igaming-title">{igaming.heading}</h2>
+      <ul>
+        {productReferences.map(({key, name, href, width, height})=><li key={key}>
+          <a className="product-reference" href={href} rel="noopener noreferrer" target="_blank">
+            <img src={base + '/igaming/' + key + '.webp'} width={width} height={height}
+              alt={igaming[key].alt} loading="lazy" decoding="async" />
+            <div className="product-reference-label">
+              <div><h3>{name}</h3><p>{igaming[key].description}</p></div>
+              <i aria-hidden="true" className="ph ph-arrow-up-right" />
+            </div>
+          </a>
+        </li>)}
+      </ul>
+    </section>
+  </div>
 }

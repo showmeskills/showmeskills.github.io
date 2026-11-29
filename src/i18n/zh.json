@@ -4,7 +4,8 @@
     "description": "Terry Yan 是悉尼的全栈开发工程师，使用 React、Next.js、Go 和 Python 构建 Web 应用。查看 AI 客服项目和工程文章。",
     "name": "Terry Yan",
     "studio": "工程工作室",
-    "location": "澳大利亚悉尼",
+    "location": "澳大利亚",
+    "continueEnglish": "继续浏览英文页面",
     "skip": "跳至正文",
     "nav": "主导航",
     "menu": "菜单",
@@ -29,23 +30,31 @@
     "projects": "项目",
     "films": "AI 短剧",
     "about": "关于",
-    "contact": "联系",
+    "contact": "联系与合作",
     "privacy": "隐私"
   },
   "home": {
-    "headline": "网页界面、实时系统与 AI 应用",
-    "intro": "我是 Terry Yan，一名在悉尼工作的全栈工程师。我用 React、Go 和 Python 构建 Web 产品、实时系统和 AI 应用。",
-    "explore": "查看项目",
-    "featured": "精选项目",
-    "projectTitle": "AI 客服工作流",
-    "projectIntro": "用 SSE 传输回复，结合消息去重与失败重试，支持更可靠的客服对话。",
+    "headline": "Web 产品、实时系统与 AI 应用",
+    "byline": "构建支撑万人并发的分布式系统，设计自定义 AI Agent 架构。",
+    "carouselLabel": "精选项目",
+    "previousSlide": "上一张",
+    "nextSlide": "下一张",
     "viewProject": "查看案例",
-    "filmLabel": "短剧概念",
     "filmTitle": "最后一条消息",
-    "filmIntro": "一场关于沉默中继站的科幻视觉实验。",
-    "contactTitle": "联系 Terry",
-    "contactIntro": "向我的 AI 代表提问，或直接给我留言。",
-    "contactAction": "开始对话"
+    "sponsorTitle": "一起做 AI 产品",
+    "sponsorIntro": "欢迎合作开发基于自定义 AI Agent 的产品。",
+    "sponsorAction": "寻找合作商"
+  },
+  "igaming": {
+    "heading": "iGaming 产品参考",
+    "pgsoft": {
+      "description": "游戏工作室的自研作品目录与展示。",
+      "alt": "PG SOFT 公开游戏目录中的 Eureka Legends 横幅"
+    },
+    "pkgame": {
+      "description": "运营平台的游戏大厅、目录和供应商入口。",
+      "alt": "PK.GAME 公开游戏大厅中的游戏排行与缩略图"
+    }
   },
   "pages": {
     "writing": {
@@ -57,8 +66,8 @@
     "projects": {
       "title": "精选项目",
       "description": "覆盖内容平台、企业级界面和消息系统的架构与交付实践。",
-      "seoTitle": "AI 客服与全栈开发项目",
-      "seoDescription": "查看使用 Node.js、SSE 和 Redis 的 AI 客服工作流、Next.js 无头 CMS，以及用于介绍 Terry 项目经历的多语言 AI 智能体。"
+      "seoTitle": "AI 角色聊天与 Web 工程项目",
+      "seoDescription": "查看 With U 的 AI 角色陪伴聊天设计案例，以及无头 CMS 和企业微前端项目。"
     },
     "films": {
       "title": "AI 短剧",
@@ -71,8 +80,8 @@
       "description": "我是一名在悉尼工作的全栈工程师，关注企业 Web 平台、实时消息和 AI 辅助开发。"
     },
     "contact": {
-      "title": "联系 Terry",
-      "description": "向我的多语言 AI 代表提问，或直接给我留言。"
+      "title": "联系与合作",
+      "description": "一起开发自定义 AI Agent 产品。欢迎问 AI 或留言。"
     },
     "privacy": {
       "title": "隐私",
@@ -140,12 +149,15 @@
   },
   "about": {
     "body": "我常驻澳大利亚悉尼，工作涵盖前端架构、可复用组件、内容平台以及消息系统后端。",
-    "skillsTitle": "技术栈",
+    "deliveryTitle": "规模与交付",
+    "concurrency": "采用分布式架构支撑 10,000 人同时在线。",
+    "miniGames": "跨平台交付多种类型的小游戏。",
+    "payments": "接入多种支付渠道，包括虚拟货币、Mastercard、微信支付和支付宝。",
     "experienceTitle": "工作方向",
     "work": [
       "使用 Next.js 交付无头 CMS 内容",
       "基于 single-spa 和可复用 Web Components 的 React 与 Angular 微前端",
-      "使用 Node.js、SSE、Redis、有限重试和消息去重的 AI 客服工作流"
+      "基于 Node.js、SSE 和 Redis 设计自定义 AI Agent 架构，包含有限重试与消息去重机制"
     ]
   },
   "film": {
@@ -170,20 +182,51 @@
   "projects": {
     "cms": {
       "title": "无头 CMS 平台",
-      "body": "构建可复用的 React 组件，对接 CMS 内容和后端 API，并通过静态生成、服务端渲染和懒加载支持内容交付与搜索。"
+      "body": "构建可复用的 React 组件，对接 CMS 内容和后端 API，并通过静态生成、服务端渲染和懒加载支持内容交付与搜索。",
+      "showcase": {
+        "summary": "用可复用的 React 组件接入 CMS 内容，由 Next.js 进行静态或服务端渲染。",
+        "diagram": "内容交付链路",
+        "steps": [
+          "CMS 内容",
+          "Next.js 渲染",
+          "发布页面"
+        ]
+      }
     },
     "frontend": {
       "title": "企业级微前端",
-      "body": "参与将 Angular 应用迁移至微前端主应用，开发跨框架组件、路由守卫和错误恢复体验。"
+      "body": "参与将 Angular 应用迁移至微前端主应用，开发跨框架组件、路由守卫和错误恢复体验。",
+      "showcase": {
+        "summary": "把 Angular 应用迁入微前端基座，复用跨框架组件并通过路由守卫控制访问。",
+        "diagram": "微前端迁移",
+        "steps": [
+          "single-spa 基座",
+          "React 与 Angular",
+          "共享组件"
+        ]
+      }
     },
     "support": {
-      "title": "AI 客服",
-      "body": "构建对话和知识检索接口，通过 SSE 流式传输回复，并用消息去重、有限重试与会话管理提高可靠性。"
+      "title": "AI 角色聊天",
+      "body": "With U 是一个 AI 角色陪伴聊天的设计案例，展示用户如何从挑选角色开始，逐步建立可以延续的对话。",
+      "highlights": {
+        "home": "发现角色，添加后即可开聊。",
+        "create": "自定义称呼和头像，创建专属伙伴。",
+        "chat": "文字聊天、语音回复，记住聊过的话题。"
+      },
+      "showcase": {
+        "summary": "发现 AI 角色、创建专属伙伴，下次打开还能接着聊。",
+        "screenLabels": {
+          "home": "首页与角色发现",
+          "create": "创建私人伙伴",
+          "chat": "AI 角色正在回复"
+        }
+      }
     }
   },
   "contact": {
-    "title": "联系 Terry",
-    "intro": "向我的多语言 AI 代表提问，或直接给我留言。",
+    "title": "联系与合作",
+    "intro": "一起开发自定义 AI Agent 产品。欢迎问 AI 或留言。",
     "verification": "Google reCAPTCHA",
     "verificationIntro": "通过验证后即可开始对话或留言。",
     "verify": "验证并打开",
@@ -205,7 +248,6 @@
   "contactStatus": {
     "verificationError": "验证未完成，请重试。",
     "verificationStart": "正在启动验证…",
-    "assistant": "Terry 的 AI 代表",
     "visitor": "你",
     "expired": "会话已过期，请重新验证。",
     "waiting": "正在等待回复…",
