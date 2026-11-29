@@ -278,7 +278,7 @@ body:has(.mobile-drawer[open]) {overflow: hidden}
   .masthead-label {display: none}
 }
 
-@media (861px <= width <= 960px) {
+@media (861px <= width <= 980px) {
   .masthead:lang(en) {gap: 8px}
   .desktop-nav:lang(en) {gap: 8px}
   .studio-controls:lang(en) {padding-inline-start: 8px}

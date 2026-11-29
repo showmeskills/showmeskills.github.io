@@ -1,6 +1,7 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
 import {localized} from '@/site.mjs'
+import {filmLanguageChange} from '@/content/film-timeline.mjs'
 import {InstallButton} from './Pwa'
 import {automaticTheme,readThemePreference} from './theme.mjs'
 const routes=[['writing','article'],['projects','stack'],['films','film-slate'],['about','user'],['contact','envelope']]
@@ -47,7 +48,11 @@ export default function SiteHeader({base,locale,page,site,nav,languages}) {
     return languages.map(({id,label,tag})=>{
       const active=id===locale
       const href=base+localized(page,id)
-      return <a key={id} href={href} lang={tag} hrefLang={tag} aria-current={active?'true':undefined}>
+      return <a key={id} href={href} lang={tag} hrefLang={tag} aria-current={active?'true':undefined}
+        onClick={page==='/films/'&&!active?event=>{
+          if(event.defaultPrevented||event.button!==0||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+          window.dispatchEvent(new Event(filmLanguageChange))
+        }:undefined}>
         <span>{label}</span>{active&&<i className="ph ph-check" aria-hidden="true" />}
       </a>
     })

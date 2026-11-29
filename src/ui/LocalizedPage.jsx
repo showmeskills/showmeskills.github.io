@@ -3,6 +3,7 @@ import {base,absolute,localized,metadataFor} from '@/site.mjs'
 import {dictionary,locales,pagePath} from '@/i18n/dictionaries.mjs'
 import {featuredProjects} from '@/content/projects.mjs'
 import Contact from './Contact'
+import FilmPlayer from './FilmPlayer'
 import Home from './Home'
 import ProjectSnapshots from './ProjectSnapshots'
 
@@ -62,6 +63,7 @@ export function LocalizedPage({locale,segments}){
       <ul>{copy.about.work.map(item=><li key={item}>{item}</li>)}</ul>
     </div>
   </section>
+  const filmVideo=base+'/video/ai-in-everyday-work-'+locale+'.mp4'
   return <section className={'shell page'+(page==='privacy'?' prose':'')}>
     <h1>{title}</h1><p className="lead">{description}</p>
     {page==='writing'&&<div className="entries">{Object.entries(copy.articles).map(([slug,item])=><article key={slug}>
@@ -73,8 +75,17 @@ export function LocalizedPage({locale,segments}){
         labels={item.showcase.screenLabels} highlights={item.highlights}
         title={featuredProjects[key].stack} locale={locale}/>}
     </article>)}</div>}
-    {page==='films'&&<><figure className="film"><img src={base+'/film.webp'} alt={copy.film.alt} width="1100" height="733"/><figcaption>{copy.film.caption}</figcaption></figure>
-      <div className="prose"><h2>{copy.home.filmTitle}</h2><p>{copy.film.body}</p><p>{copy.film.status}</p></div></>}
+    {page==='films'&&<section className="film-talk" id="terry-talk" aria-labelledby="terry-talk-title">
+        <h2 id="terry-talk-title">{copy.speech.title}</h2>
+        <p className="prose">{copy.speech.description}</p>
+        <FilmPlayer locale={locale} src={filmVideo} poster={base+'/video/ai-in-everyday-work-poster.webp'}
+          label={copy.speech.playerLabel} enableSoundLabel={copy.speech.enableSoundLabel}
+          restartLabel={copy.speech.restartLabel} />
+        <details className="prose">
+          <summary>{copy.speech.transcriptLabel}</summary>
+          {copy.speech.transcript.map(paragraph=><p key={paragraph}>{paragraph}</p>)}
+        </details>
+    </section>}
     {page==='privacy'&&<><p>{copy.privacy.chat}</p><p>{copy.privacy.messages}</p><p>{copy.privacy.analytics}</p><p>{copy.privacy.preview}</p></>}
   </section>
 }
