@@ -1,7 +1,8 @@
 import {dismissToast,showToast} from './ui/toast'
 import {track} from './analytics.mjs'
+import {encodeVoice,voiceLimitSeconds} from './voice'
 type Captcha={render:(target:HTMLElement,options:Record<string,unknown>)=>number,reset:(id:number)=>void}
-type CaptchaConfig={provider:'recaptcha',siteKey:string}
+type CaptchaConfig={provider:'recaptcha',siteKey:string,voiceEnabled?:boolean}
 type ChatMessage={role:'user'|'assistant',content:string}
 const element=<T extends HTMLElement>(id:string)=>document.getElementById(id) as T
 const app=element('contact-app')
@@ -11,6 +12,12 @@ const verify=element<HTMLButtonElement>('verify')
 const status=element('contact-status')
 const chatForm=element<HTMLFormElement>('chat-form')
 const chatFeedback=element('chat-feedback')
+const questionInput=element<HTMLInputElement>('question')
+const sendChat=element<HTMLButtonElement>('send-chat')
+const recordVoice=element<HTMLButtonElement>('record-voice')
+const discardVoice=element<HTMLButtonElement>('discard-voice')
+const voicePreview=element<HTMLAudioElement>('voice-preview')
+const voiceStatus=element('voice-status')
 const messageForm=element<HTMLFormElement>('message-form')
 const messageButton=element<HTMLButtonElement>('show-message')
 const chatButton=element<HTMLButtonElement>('show-chat')
@@ -21,6 +28,86 @@ let widget:number|undefined
 let captchaScript:Promise<Captcha>|undefined
 let captchaConfig:CaptchaConfig|undefined
 let submissionId:string|undefined
+let voiceDraft:{blob:Blob,url:string}|undefined
+let cancelCapture:(()=>void)|undefined
+let stopRecording:(()=>void)|undefined
+
+function scrollConversation() {
+  const conversation=element('talia-conversation')
+  conversation.scrollTop=conversation.scrollHeight
+}
+
+function setVoiceDraft(draft:typeof voiceDraft) {
+  if(voiceDraft && !draft) URL.revokeObjectURL(voiceDraft.url)
+  voiceDraft=draft
+  element('voice-draft').hidden=!draft
+  questionInput.required=!draft
+  questionInput.hidden=!!draft
+  recordVoice.hidden=!!draft
+  voiceStatus.textContent=draft?contactStatus.voiceReady:''
+  if(draft) voicePreview.src=draft.url
+  else {voicePreview.removeAttribute('src');voicePreview.load()}
+}
+
+discardVoice.addEventListener('click',()=>{
+  setVoiceDraft(undefined)
+  recordVoice.focus()
+})
+recordVoice.addEventListener('click',async()=>{
+  if(stopRecording) {stopRecording();return}
+  if(!token || cancelCapture || sendChat.disabled || voiceDraft) return
+  let stream:MediaStream | undefined
+  let recorder:MediaRecorder | undefined
+  let timer:number | undefined
+  let cancelled=false
+  const close=()=>{
+    window.clearTimeout(timer)
+    stream?.getTracks().forEach(track=>track.stop())
+    cancelCapture=undefined
+    stopRecording=undefined
+    recordVoice.disabled=false
+    sendChat.disabled=false
+    recordVoice.setAttribute('aria-pressed','false')
+  }
+  cancelCapture=()=>{
+    cancelled=true
+    stopRecording?.()
+    close()
+    voiceStatus.textContent=''
+  }
+  recordVoice.disabled=true
+  sendChat.disabled=true
+  try {
+    stream=await navigator.mediaDevices.getUserMedia({audio:true})
+    if(cancelled) {stream.getTracks().forEach(track=>track.stop());return}
+    recorder=new MediaRecorder(stream,{audioBitsPerSecond:64000})
+    const chunks:Blob[]=[]
+    recorder.ondataavailable=event=>{if(event.data.size) chunks.push(event.data)}
+    recorder.onstop=()=>{
+      if(cancelled) return
+      close()
+      const blob=new Blob(chunks,{type:recorder?.mimeType})
+      if(blob.size) {setVoiceDraft({blob,url:URL.createObjectURL(blob)});sendChat.focus()}
+      else voiceStatus.textContent=contactStatus.voiceFailed
+    }
+    recorder.onerror=()=>{
+      cancelled=true
+      close()
+      voiceStatus.textContent=contactStatus.voiceFailed
+    }
+    recorder.start()
+    stopRecording=()=>{if(recorder?.state==='recording') recorder.stop()}
+    timer=window.setTimeout(stopRecording,voiceLimitSeconds*1000)
+    recordVoice.disabled=false
+    recordVoice.setAttribute('aria-pressed','true')
+    voiceStatus.textContent=contactStatus.recording
+  } catch {
+    if(cancelled) return
+    close()
+    voiceStatus.textContent=contactStatus.voiceFailed
+  }
+})
+window.addEventListener('pagehide',()=>cancelCapture?.())
 
 function loadCaptcha() {
   if(captchaScript) return captchaScript
@@ -61,6 +148,9 @@ function openContact() {
   element('verification').hidden=true
   element('contact-panel').hidden=false
   status.textContent=''
+  const canRecord=!!(captchaConfig?.voiceEnabled && navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.OfflineAudioContext)
+  recordVoice.hidden=!canRecord || !!voiceDraft
+  element('voice-note').hidden=!canRecord
   selectPanel(messageSelected)
   track('chat_unlocked')
 }
@@ -91,12 +181,13 @@ verify?.addEventListener('click',async()=>{
   } catch {verificationError()}
 })
 function selectPanel(message:boolean) {
+  if(message) cancelCapture?.()
   messageSelected=message
   messageButton.setAttribute('aria-pressed',String(message))
   chatButton.setAttribute('aria-pressed',String(!message))
   element('chat-panel').hidden=message
   element('message-panel').hidden=!message
-  element(message?'message':'question').focus()
+  element(message?'message':voiceDraft?'send-chat':'question').focus()
 }
 chatButton.addEventListener('click',()=>selectPanel(false))
 messageButton.addEventListener('click',()=>selectPanel(true))
@@ -107,6 +198,7 @@ function appendChatBubble(item:ChatMessage) {
   label.textContent=item.role==='assistant'?contactStatus.assistant:contactStatus.visitor
   paragraph.append(label,document.createTextNode(item.content))
   element('chat-log').append(paragraph)
+  scrollConversation()
   return paragraph
 }
 function sessionExpired(error:unknown) {
@@ -121,36 +213,60 @@ function sessionExpired(error:unknown) {
 }
 chatForm.addEventListener('submit',async event=>{
   event.preventDefault()
-  const input=element<HTMLInputElement>('question')
-  const button=chatForm.querySelector('button')!
+  const input=questionInput
+  const button=sendChat
   const draft=input.value
   const question=draft.trim()
-  if(!question || !token || button.disabled) return
+  const recording=voiceDraft
+  if((!question && !recording) || !token || button.disabled) return
   dismissToast()
   button.disabled=true
-  input.value=''
+  recordVoice.disabled=true
+  discardVoice.disabled=true
+  if(!recording) input.value=''
   input.readOnly=true
   status.textContent=''
   const sent:ChatMessage={role:'user',content:question}
-  const pendingBubble=appendChatBubble(sent)
+  const pendingBubble=recording?undefined:appendChatBubble(sent)
   chatFeedback.dataset.loading=''
-  chatFeedback.textContent=contactStatus.waiting
+  chatFeedback.textContent=recording?contactStatus.voiceWaiting:contactStatus.waiting
+  scrollConversation()
   try {
-    const result=await request('/api/chat',{question,history:history.slice(-6)},55000)
+    const context=history.slice(-6)
+    const result=recording
+      ?await request('/api/chat/voice',{audio:await encodeVoice(recording.blob),history:context},58000)
+      :await request('/api/chat',{question,history:context},55000)
+    if(recording) {
+      sent.content=result.transcript
+      const bubble=appendChatBubble(sent)
+      const audio=document.createElement('audio')
+      audio.controls=true
+      audio.preload='metadata'
+      audio.setAttribute('aria-label',contactStatus.voiceSent)
+      audio.src=URL.createObjectURL(recording.blob)
+      bubble.insertBefore(audio,bubble.lastChild)
+      setVoiceDraft(undefined)
+    }
     const reply:ChatMessage={role:'assistant',content:result.reply}
     appendChatBubble(reply)
     track('ai_reply_received')
     history.push(sent,reply)
     chatFeedback.textContent=result.suggestHandoff?contactStatus.handoff:''
   } catch (error) {
-    pendingBubble.remove()
+    pendingBubble?.remove()
     input.value=draft
     chatFeedback.textContent=''
-    if(!sessionExpired(error)) showToast('error',contactStatus.aiUnavailable)
+    if(!sessionExpired(error)) {
+      const transcriptError=error instanceof Error && error.message==='VOICE_TRANSCRIPT'
+      showToast('error',recording?(transcriptError?contactStatus.voiceTranscript:contactStatus.voiceUnavailable):contactStatus.aiUnavailable)
+    }
   } finally {
     delete chatFeedback.dataset.loading
     button.disabled=false
+    recordVoice.disabled=false
+    discardVoice.disabled=false
     input.readOnly=false
+    scrollConversation()
     if(!element('contact-panel').hidden && !element('chat-panel').hidden && document.activeElement===document.body) input.focus()
   }
 })
