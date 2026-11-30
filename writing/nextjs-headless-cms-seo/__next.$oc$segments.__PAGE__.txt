@@ -1,0 +1,21 @@
+3:"$Sreact.fragment"
+5:"/_next/static/chunks/3qfy96eoyh-ek.js"
+6:I[97367,["$5"],"OutletBoundary"]
+7:"$Sreact.suspense"
+b:"ViewportBoundary"
+c:I[97367,["$5"],"$b"]
+d:"MetadataBoundary"
+e:I[97367,["$5"],"$d"]
+f:I[27201,["$5"],"IconMark"]
+4:["$","meta",null,{"httpEquiv":"refresh","content":"0;url=/en/writing/nextjs-headless-cms-seo/"}]
+a:X
+2:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$3","c",{"children":[[["$","script",null,{"dangerouslySetInnerHTML":{"__html":"location.replace(\"/en/writing/nextjs-headless-cms-seo/\"+location.search+location.hash)"}}],["$","noscript",null,{"children":"$4"}],["$","p",null,{"className":"shell page","children":["$","a",null,{"className":"text-link","href":"/en/writing/nextjs-headless-cms-seo/","children":"Continue to the English page"}]}]],[["$","script","script-0",{"src":"/_next/static/chunks/1mm_60wsfcp80.js","async":true}]],["$","$L6",null,{"children":["$","$7",null,{"name":"Next.MetadataOutlet","children":"$@8"}]}]]}],"p":"$@9","v":null,"s":"$a"}}]]
+1:[["children",{"s":{"n":"segments","t":"oc","k":"writing/nextjs-headless-cms-seo","s":["en","offline.html","rss.xml","zh"]},"h":65584,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$Lc",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$Le",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$7",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"SEO for a Next.js headless CMS | Terry Yan"}],["$","meta","1",{"name":"description","content":"Make the page content, routes and metadata agree before optimizing rendering."}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"AI Developer,iGaming Developer,MimiGame Supporter"}],["$","link","4",{"rel":"canonical","href":"https://showmeskills.github.io/en/writing/nextjs-headless-cms-seo/"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://showmeskills.github.io/en/writing/nextjs-headless-cms-seo/"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://showmeskills.github.io/zh/writing/nextjs-headless-cms-seo/"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://showmeskills.github.io/en/writing/nextjs-headless-cms-seo/"}],["$","link","8",{"rel":"alternate","type":"application/rss+xml","href":"https://showmeskills.github.io/en/rss.xml"}],["$","meta","9",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","10",{"name":"apple-mobile-web-app-title","content":"Terry"}],["$","meta","11",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","12",{"property":"og:title","content":"SEO for a Next.js headless CMS | Terry Yan"}],["$","meta","13",{"property":"og:description","content":"Make the page content, routes and metadata agree before optimizing rendering."}],["$","meta","14",{"property":"og:url","content":"https://showmeskills.github.io/en/writing/nextjs-headless-cms-seo/"}],["$","meta","15",{"property":"og:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"SEO for a Next.js headless CMS | Terry Yan"}],["$","meta","18",{"name":"twitter:description","content":"Make the page content, routes and metadata agree before optimizing rendering."}],["$","meta","19",{"name":"twitter:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","link","20",{"rel":"icon","href":"/icons/ty-favicon.png","sizes":"32x32","type":"image/png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/icons/ty-apple.png","sizes":"180x180","type":"image/png"}],["$","$Lf","22",{}]]}]}],null]}],null]}],"p":"$@10","v":null,"s":"$a"}},"a":"$@11","u":"$@12","b":"b6Dj6as6inT0BQryROKcV"}
+8:null
+12:true
+a:300
+a:C
+11:0
+10:"$undefined"
+9:"$undefined"

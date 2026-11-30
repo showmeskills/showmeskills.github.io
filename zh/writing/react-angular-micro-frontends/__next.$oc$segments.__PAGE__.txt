@@ -1,0 +1,25 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3so8-ntp0t_g8.js"
+5:"/_next/static/chunks/0pkq1nzd39vbh.js"
+6:"/_next/static/chunks/2707vr-tsrnvg.js"
+7:"/_next/static/chunks/1mm_60wsfcp80.js"
+8:I[82471,["$4","$5","$6","$7"],"default"]
+9:"/_next/static/chunks/3qfy96eoyh-ek.js"
+a:I[97367,["$9"],"OutletBoundary"]
+b:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$9"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$9"],"$11"]
+13:I[27201,["$9"],"IconMark"]
+e:X
+2:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$3","c",{"children":[["$","article",null,{"className":"shell page","children":[["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"用 React 和 Angular 构建微前端\",\"description\":\"同一个产品使用多个框架时，如何划分应用之间的边界？\",\"inLanguage\":\"zh-Hans\",\"author\":{\"@type\":\"Person\",\"name\":\"Terry Yan\",\"url\":\"https://showmeskills.github.io/zh/about/\"},\"mainEntityOfPage\":\"https://showmeskills.github.io/zh/writing/react-angular-micro-frontends/\"}"}}],["$","div",null,{"className":"prose","children":[["$","$L8",null,{"className":"text-link","href":"/zh/writing/","children":"所有文章"}],["$","h1",null,{"children":"用 React 和 Angular 构建微前端"}],["$","p",null,{"className":"lead","children":"同一个产品使用多个框架时，如何划分应用之间的边界？"}],[["$","section","缩小集成范围",{"children":[["$","h2",null,{"children":"缩小集成范围"}],["$","p",null,{"children":"由主应用管理导航、共享登录状态和错误边界，业务团队维护自己的路由与部署。主应用的契约越精简，单独升级子应用就越容易。"}]]}],["$","section","先共享契约，再共享组件",{"children":[["$","h2",null,{"children":"先共享契约，再共享组件"}],["$","p",null,{"children":"先明确路由归属和事件类型。确实需要跨框架复用时，再使用 Web Components。让自定义事件保持稳定，框架状态由各自应用管理。"}]]}],["$","section","分阶段迁移",{"children":[["$","h2",null,{"children":"分阶段迁移"}],["$","p",null,{"children":"先选一个依赖较少的路由，验证深链接、懒加载、回退和错误恢复。记录每次发布需要多少团队协调，用来衡量迁移效果。"}]]}]]]}]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1mm_60wsfcp80.js","async":true}]],["$","$La",null,{"children":["$","$b",null,{"name":"Next.MetadataOutlet","children":"$@c"}]}]]}],"p":"$@d","v":null,"s":"$e"}}]]
+1:[["children",{"s":{"n":"segments","t":"oc","k":"zh/writing/react-angular-micro-frontends","s":["en","offline.html","rss.xml","zh"]},"h":65584,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"用 React 和 Angular 构建微前端 | Terry Yan"}],["$","meta","1",{"name":"description","content":"同一个产品使用多个框架时，如何划分应用之间的边界？"}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"AI Developer,iGaming Developer,MimiGame Supporter"}],["$","link","4",{"rel":"canonical","href":"https://showmeskills.github.io/zh/writing/react-angular-micro-frontends/"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://showmeskills.github.io/en/writing/react-angular-micro-frontends/"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://showmeskills.github.io/zh/writing/react-angular-micro-frontends/"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://showmeskills.github.io/en/writing/react-angular-micro-frontends/"}],["$","link","8",{"rel":"alternate","type":"application/rss+xml","href":"https://showmeskills.github.io/zh/rss.xml"}],["$","meta","9",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","10",{"name":"apple-mobile-web-app-title","content":"Terry"}],["$","meta","11",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","12",{"property":"og:title","content":"用 React 和 Angular 构建微前端 | Terry Yan"}],["$","meta","13",{"property":"og:description","content":"同一个产品使用多个框架时，如何划分应用之间的边界？"}],["$","meta","14",{"property":"og:url","content":"https://showmeskills.github.io/zh/writing/react-angular-micro-frontends/"}],["$","meta","15",{"property":"og:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"用 React 和 Angular 构建微前端 | Terry Yan"}],["$","meta","18",{"name":"twitter:description","content":"同一个产品使用多个框架时，如何划分应用之间的边界？"}],["$","meta","19",{"name":"twitter:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","link","20",{"rel":"icon","href":"/icons/ty-favicon.png","sizes":"32x32","type":"image/png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/icons/ty-apple.png","sizes":"180x180","type":"image/png"}],["$","$L13","22",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$e"}},"a":"$@15","u":"$@16","b":"b6Dj6as6inT0BQryROKcV"}
+c:null
+16:true
+e:300
+e:C
+15:0
+14:"$undefined"
+d:"$undefined"
