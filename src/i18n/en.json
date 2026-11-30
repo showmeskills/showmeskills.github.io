@@ -40,9 +40,8 @@
     "previousSlide": "Previous slide",
     "nextSlide": "Next slide",
     "viewProject": "View project",
-    "sponsorTitle": "Build AI products together",
-    "sponsorIntro": "Let’s partner to build products powered by custom AI agents.",
-    "sponsorAction": "Explore a partnership"
+    "sponsorTitle": "Work with Terry",
+    "sponsorIntro": "Get in touch about a role or a project."
   },
   "igaming": {
     "heading": "iGaming product references",
@@ -80,7 +79,7 @@
     },
     "contact": {
       "title": "Contact & Partnerships",
-      "description": "Let’s build products with custom AI agents. Ask AI or leave a message."
+      "description": "Contact Terry about a role or project, or ask Talia about his work."
     },
     "privacy": {
       "title": "Privacy",
@@ -238,12 +237,15 @@
   },
   "contact": {
     "title": "Contact & Partnerships",
-    "intro": "Let’s build products with custom AI agents. Ask AI or leave a message.",
+    "intro": "Contact Terry about a role or project, or ask Talia about his work.",
     "verification": "Google reCAPTCHA",
-    "verificationIntro": "Verify before opening the chat or leaving a message.",
-    "verify": "Verify and open",
+    "verificationIntro": "Complete the check to open Talia or send your message.",
+    "verify": "Start verification",
     "unavailable": "The contact service is unavailable. You can find Terry on ",
-    "askAI": "Ask AI",
+    "askAI": "Ask Talia",
+    "recruitment": "Recruitment",
+    "collaboration": "Project collaboration",
+    "general": "Other message",
     "leaveMessage": "Leave a message",
     "aiRepresentative": "Terry’s AI representative",
     "conversation": "Conversation",
@@ -257,11 +259,15 @@
     "leaveTitle": "Leave Terry a message",
     "message": "Message",
     "email": "Reply email (optional)",
-    "consent": "Send this message and my optional email to Terry.",
+    "consent": "Send this message and any reply email I provide to Terry.",
     "submit": "Submit message"
   },
   "contactStatus": {
     "verificationError": "Verification could not finish. Please try again.",
+    "recruitmentHint": "Tell Terry about the role and team.",
+    "collaborationHint": "Tell Terry what you’re building and where you’d like help.",
+    "emailRequired": "Reply email",
+    "messageHint": "Write a short message before submitting.",
     "verificationStart": "Starting verification…",
     "visitor": "You",
     "expired": "Your session expired. Verify again to continue.",
@@ -273,11 +279,11 @@
     "voiceFailed": "Couldn’t record audio. Check your microphone or type your question.",
     "voiceTranscript": "Couldn’t understand the recording. Record again or type your question.",
     "voiceUnavailable": "Couldn’t send the recording. Try again or type your question.",
-    "handoff": "You can continue with Leave a message.",
+    "handoff": "Terry can confirm this directly.",
     "aiUnavailable": "AI is unavailable right now. You can still leave a message.",
     "submitting": "Submitting message…",
-    "saved": "Message submitted.",
-    "saveError": "Couldn’t submit your message. Please try again.",
-    "verificationReady": "Complete the reCAPTCHA checkbox to open chat."
+    "saved": "Message received.",
+    "saveError": "Couldn’t submit your message. Your draft is still here.",
+    "verificationReady": "Complete the reCAPTCHA checkbox."
   }
 }

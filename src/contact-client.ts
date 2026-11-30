@@ -19,10 +19,21 @@ const discardVoice=element<HTMLButtonElement>('discard-voice')
 const voicePreview=element<HTMLAudioElement>('voice-preview')
 const voiceStatus=element('voice-status')
 const messageForm=element<HTMLFormElement>('message-form')
-const messageButton=element<HTMLButtonElement>('show-message')
+const categoryButtons=[...app.querySelectorAll<HTMLButtonElement>('button[data-category]')]
+const messageFields=messageForm.querySelector('fieldset')!
+const emailInput=element<HTMLInputElement>('email')
+const verification=element('verification')
+const chatHandoff=element<HTMLButtonElement>('chat-handoff')
+type MessageDraft={category:string,message:string,email:string,consent:boolean,submissionId:string}
+const params=new URLSearchParams(window.location.search)
+let category=categoryButtons.find(button=>button.dataset.category===params.get('category'))?.dataset.category ?? 'general'
+let submitAfterVerification:MessageDraft|undefined
+let messageVerification=false
+let checkingCaptcha=false
+let chatTracked=false
 const chatButton=element<HTMLButtonElement>('show-chat')
 const history:ChatMessage[]=[]
-let messageSelected=new URLSearchParams(window.location.search).get('tab')==='message'
+let messageSelected=params.get('tab')==='message'
 let token=''
 let widget:number|undefined
 let captchaScript:Promise<Captcha>|undefined
@@ -144,30 +155,58 @@ async function request(path:string, body:object, timeout=15000) {
   if(!response.ok) throw new Error(payload.error)
   return payload
 }
-function openContact() {
-  element('verification').hidden=true
-  element('contact-panel').hidden=false
-  status.textContent=''
-  const canRecord=!!(captchaConfig?.voiceEnabled && navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.OfflineAudioContext)
-  recordVoice.hidden=!canRecord || !!voiceDraft
-  element('voice-note').hidden=!canRecord
-  selectPanel(messageSelected)
-  track('chat_unlocked')
+function syncContact(focus=false) {
+  verification.hidden=!!api && (!!token || (messageSelected && !messageVerification))
+  chatButton.setAttribute('aria-pressed',String(!messageSelected))
+  for(const button of categoryButtons)
+    button.setAttribute('aria-pressed',String(messageSelected && button.dataset.category===category))
+  element('chat-panel').hidden=messageSelected || !token
+  element('message-panel').hidden=!messageSelected
+  emailInput.required=category!=='general'
+  element('email-label').textContent=emailInput.required?contactStatus.emailRequired:contactStatus.emailOptional
+  element<HTMLTextAreaElement>('message').placeholder=contactStatus[category+'Hint'] ?? ''
+  if(!messageSelected && token && !chatTracked) {
+    track('chat_unlocked')
+    chatTracked=true
+  }
+  if(focus) {
+    const target=messageSelected?'message':token?(voiceDraft?'send-chat':'question'):'verify'
+    element(target)?.focus()
+  }
 }
+
 function verificationError() {
-  // Ignore widget callbacks once the challenge has ended or a Go session is open.
-  if(!verify.disabled || token) return
+  if(!verify.disabled || token || checkingCaptcha) return
   status.textContent=contactStatus.verificationError
   verify.disabled=false
 }
-verify?.addEventListener('click',async()=>{
+
+async function startVerification() {
+  if(!verify || verify.disabled || token) return
   verify.disabled=true
   status.textContent=contactStatus.verificationStart
   try {
     const config=captchaConfig ??= await fetchCaptchaConfig()
     const complete=async (challengeToken:string)=>{
-      try {token=(await request('/api/session',{challengeToken})).token;openContact()}
-      catch {verificationError()}
+      if(!verify.disabled || token || checkingCaptcha) return
+      checkingCaptcha=true
+      try {
+        token=(await request('/api/session',{challengeToken})).token
+      } catch {
+        checkingCaptcha=false
+        verificationError()
+        return
+      }
+      checkingCaptcha=false
+      const shouldSend=messageSelected && submitAfterVerification
+      submitAfterVerification=undefined
+      messageVerification=false
+      status.textContent=''
+      const canRecord=!!(config.voiceEnabled && navigator.mediaDevices?.getUserMedia && window.MediaRecorder && window.OfflineAudioContext)
+      recordVoice.hidden=!canRecord || !!voiceDraft
+      element('voice-note').hidden=!canRecord
+      syncContact(!shouldSend)
+      if(shouldSend) await sendMessage(shouldSend)
     }
     const instance=await loadCaptcha()
     status.textContent=contactStatus.verificationReady
@@ -179,18 +218,36 @@ verify?.addEventListener('click',async()=>{
       callback:complete,'error-callback':verificationError,'expired-callback':verificationError,
     })
   } catch {verificationError()}
-})
+}
+verify?.addEventListener('click',()=>void startVerification())
+
+function clearSubmission() {
+  submissionId=undefined
+  submitAfterVerification=undefined
+}
+
 function selectPanel(message:boolean) {
   if(message) cancelCapture?.()
+  else if(messageSelected) {
+    submitAfterVerification=undefined
+    messageVerification=false
+  }
   messageSelected=message
-  messageButton.setAttribute('aria-pressed',String(message))
-  chatButton.setAttribute('aria-pressed',String(!message))
-  element('chat-panel').hidden=message
-  element('message-panel').hidden=!message
-  element(message?'message':voiceDraft?'send-chat':'question').focus()
+  syncContact(true)
 }
+
 chatButton.addEventListener('click',()=>selectPanel(false))
-messageButton.addEventListener('click',()=>selectPanel(true))
+for(const button of categoryButtons) button.addEventListener('click',()=>{
+  if(messageFields.disabled) return
+  if(category!==button.dataset.category) {
+    category=button.dataset.category!
+    clearSubmission()
+    messageVerification=false
+  }
+  selectPanel(true)
+})
+chatHandoff.addEventListener('click',()=>selectPanel(true))
+syncContact()
 function appendChatBubble(item:ChatMessage) {
   const paragraph=document.createElement('p')
   paragraph.className='bubble '+item.role
@@ -204,9 +261,9 @@ function appendChatBubble(item:ChatMessage) {
 function sessionExpired(error:unknown) {
   if(!(error instanceof Error) || error.message!=='SESSION') return false
   token=''
-  element('contact-panel').hidden=true
-  element('verification').hidden=false
+  chatTracked=false
   verify.disabled=false
+  syncContact()
   status.textContent=contactStatus.expired
   verify.focus()
   return true
@@ -229,6 +286,7 @@ chatForm.addEventListener('submit',async event=>{
   const sent:ChatMessage={role:'user',content:question}
   const pendingBubble=recording?undefined:appendChatBubble(sent)
   chatFeedback.dataset.loading=''
+  chatHandoff.hidden=true
   chatFeedback.textContent=recording?contactStatus.voiceWaiting:contactStatus.waiting
   scrollConversation()
   try {
@@ -252,6 +310,7 @@ chatForm.addEventListener('submit',async event=>{
     track('ai_reply_received')
     history.push(sent,reply)
     chatFeedback.textContent=result.suggestHandoff?contactStatus.handoff:''
+    chatHandoff.hidden=!result.suggestHandoff
   } catch (error) {
     pendingBubble?.remove()
     input.value=draft
@@ -267,32 +326,53 @@ chatForm.addEventListener('submit',async event=>{
     discardVoice.disabled=false
     input.readOnly=false
     scrollConversation()
-    if(!element('contact-panel').hidden && !element('chat-panel').hidden && document.activeElement===document.body) input.focus()
+    if(!element('chat-panel').hidden && document.activeElement===document.body) input.focus()
   }
 })
-messageForm.addEventListener('input',()=>{submissionId=undefined})
-messageForm.addEventListener('submit',async event=>{
-  event.preventDefault()
-  const button=messageForm.querySelector('button')!
-  if(!token || button.disabled) return
-  dismissToast()
-  const values=new FormData(messageForm)
-  submissionId ??= crypto.randomUUID()
-  const payload={message:values.get('message'),email:values.get('email'),consent:values.get('consent')==='on',submissionId}
-  button.disabled=true
+async function sendMessage(draft:MessageDraft) {
+  messageFields.disabled=true
   status.textContent=contactStatus.submitting
   try {
-    await request('/api/messages',payload)
+    await request('/api/messages',draft)
     status.textContent=''
     showToast('success',contactStatus.saved)
     track('message_submit_success')
     messageForm.reset()
-    submissionId=undefined
+    clearSubmission()
   } catch(error) {
-    if(!sessionExpired(error)) {
+    messageVerification=messageSelected
+    if(sessionExpired(error)) {
+      if(messageSelected) submitAfterVerification=draft
+    } else {
+      messageVerification=false
       status.textContent=''
       showToast('error',contactStatus.saveError)
     }
+  } finally {messageFields.disabled=false}
+}
+
+messageForm.addEventListener('input',clearSubmission)
+messageForm.addEventListener('submit',event=>{
+  event.preventDefault()
+  if(!api || messageFields.disabled) return
+  dismissToast()
+  const values=new FormData(messageForm)
+  const message=String(values.get('message')??'').trim()
+  if(!message) {
+    showToast('error',contactStatus.messageHint)
+    element('message').focus()
+    return
   }
-  finally {button.disabled=false}
+  submissionId ??= crypto.randomUUID()
+  const draft={category,message,email:emailInput.value.trim(),consent:values.get('consent')==='on',submissionId}
+  if(token) {
+    void sendMessage(draft)
+    return
+  }
+  submitAfterVerification=draft
+  messageVerification=true
+  syncContact()
+  void startVerification()
+  status.focus()
+  verification.scrollIntoView({block:'nearest'})
 })
