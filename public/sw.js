@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope)
 const prefix = 'terry-studio:' + scope.pathname + ':'
-const cacheName = prefix + 'v6'
+const cacheName = prefix + 'v7'
 const offline = new URL('offline.html', scope).href
 
 self.addEventListener('install', event => {
@@ -32,6 +32,7 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url)
   if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname) || url.search) return
   const path = url.pathname.slice(scope.pathname.length)
+  if (path === 'admin' || path.startsWith('admin/')) return
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       const cache = await caches.open(cacheName)

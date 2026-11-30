@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>文章后台 · Terry</title>
+  <meta name="referrer" content="strict-origin">
+  <link rel="stylesheet" href="./assets/admin.css">
+  <script src="./config.js" defer></script>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#workspace-main">跳到工作区内容</a>
+<div id="auth-view" class="login-page">
+  <main class="login-card">
+    <img class="brand-mark" src="./assets/terry-mark.webp" width="40" height="40" alt="">
+    <h1>登录文章后台</h1>
+    <p>请使用已授权的 GitHub 账号登录。</p>
+    <p id="auth-status" role="status"></p>
+    <button class="primary login-action" id="sign-in" type="button" disabled>使用 GitHub 登录</button>
+  </main>
+</div>
+<div class="workspace" id="workspace" hidden>
+  <aside class="sidebar">
+    <a href="#" class="brand" data-view="list"><img src="./assets/terry-mark.webp" class="brand-mark" alt="" width="35" height="35"><span><strong>Terry</strong><small>内容工作区</small></span></a>
+    <nav aria-label="后台导航">
+      <a href="#" data-view="list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 5h8M8 12h8m-8 4h5"/></svg>文章管理</a>
+      <a href="#" data-view="create"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新建草稿</a>
+      <a href="#" data-view="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>主题管理</a>
+    </nav>
+    <div class="workspace-state"><span aria-hidden="true"></span>内容工作区</div>
+  </aside>
+  <div class="work-area">
+    <header class="toolbar">
+      <strong id="page-title">文章管理</strong>
+      <button class="secondary logout" id="sign-out" type="button">退出登录</button>
+    </header>
+    <main id="workspace-main" tabindex="-1"><p id="workspace-status" role="status" class="notice" hidden></p><div id="content"></div></main>
+  </div>
+</div>
+<template id="editor">
+    <div class="page-heading"><h1>编辑文章</h1><p><span data-slug></span> <span class="badge" data-revision></span></p></div>
+    <nav aria-label="编辑语言" class="languages">
+      <a href="#" data-lang="zh">中文</a>
+      <a href="#" data-lang="en">English</a>
+    </nav>
+    <form method="post" id="article-form">
+      <input type="hidden" name="slug">
+      <input type="hidden" name="lang">
+      <input type="hidden" name="revision">
+      <div class="editor-grid">
+        <div class="editor-content">
+          <section class="panel" aria-labelledby="article-fields">
+            <h2 id="article-fields">基本信息</h2>
+            <div class="fields">
+              <label>标题<input name="title" maxlength="180"></label>
+              <label>分类<input name="tag" maxlength="80"></label>
+            </div>
+            <label>摘要<textarea name="intro" rows="3" maxlength="1000"></textarea></label>
+          </section>
+          <section class="panel" aria-labelledby="sections-title">
+            <div class="section-heading"><h2 id="sections-title">正文段落</h2><button type="button" class="secondary" id="add-section">添加段落</button></div>
+            <div id="sections">
+
+            </div>
+          </section>
+        </div>
+        <div class="editor-settings">
+          <section class="panel" aria-labelledby="seo-heading">
+            <h2 id="seo-heading">搜索引擎优化</h2>
+            <label>SEO 标题<input name="seoTitle" maxlength="180" placeholder="默认使用文章标题"></label>
+            <label>SEO 描述<textarea name="seoDescription" rows="2" maxlength="400" placeholder="默认使用摘要"></textarea></label>
+          </section>
+        </div>
+      </div>
+    </form>
+
+    <section class="previous-builds" hidden>
+      <h2>最近构建</h2>
+      <ul></ul>
+    </section>
+    <div class="editor-footer">
+      <p class="hint" id="editor-status" role="status">预览使用已保存内容。生成候选前需补齐双语内容。</p>
+      <div class="actions">
+        <form method="post" id="build-form">
+          <input type="hidden" name="slug"><input type="hidden" name="lang">
+          <input type="hidden" name="revision">
+          <button class="secondary" name="mode" value="preview" type="submit">预览</button>
+          <button class="secondary" name="mode" value="candidate" type="submit">生成发布候选</button>
+        </form>
+        <button class="primary" form="article-form" type="submit">保存当前语言</button>
+      </div>
+    </div>
+</template>
+    <template id="section-template"><fieldset class="paragraph">
+      <label>段落标题<input name="heading" maxlength="180"></label>
+      <label>正文<textarea name="body" rows="4" maxlength="10000"></textarea></label>
+      <button type="button" class="secondary remove-section">移除段落</button>
+    </fieldset></template>
+<template id="create">    <div class="page-heading"><h1>新建草稿</h1><p>创建文章后，可分别编辑中文和英文内容。</p></div>
+    <section class="panel create-panel" aria-labelledby="create-title">
+      <h2 id="create-title">文章信息</h2>
+      <form method="post">
+        <input type="hidden" name="lang">
+        <label for="new-slug">网址标识</label>
+        <input id="new-slug" name="slug" required maxlength="80" placeholder="article-slug" pattern="[a-z0-9]+(-[a-z0-9]+)*" aria-describedby="slug-help" spellcheck="false" autocapitalize="none">
+        <p id="slug-help" class="hint">使用小写英文字母、数字和连字符。中英文文章共用此标识。</p>
+        <div class="actions"><a class="secondary" href="#" data-view="list">取消</a><button class="primary" type="submit">创建草稿</button></div>
+      </form>
+    </section>
+</template>
+<template id="list">    <div class="page-heading editor-heading"><div><h1>文章管理</h1><p>管理中英文文章和本地草稿。</p></div><a class="primary" href="#" data-view="create">新建草稿</a></div>
+    <section class="panel catalog" aria-label="文章目录">
+      <form method="get" class="filters">
+        <label>状态<select name="filter">
+          <option value="" >全部文章</option>
+          <option value="drafts" >本地草稿</option>
+          <option value="source" >已提交源文件</option>
+        </select></label>
+        <label>列表语言<select name="lang">
+          <option value="zh" >中文</option>
+          <option value="en" >English</option>
+        </select></label>
+        <button type="submit" class="secondary">筛选</button>
+      </form>
+      <div class="article-labels" aria-hidden="true"><span>标题 / 网址标识</span><span>状态</span></div>
+      <ul class="articles">
+
+      </ul>
+    </section>
+</template>
+<template id="themes">    <div class="page-heading"><h1>主题管理</h1><p>卡片展示前台日间首页快照。选择主题后可应用到本地博客。</p></div>
+    <form class="panel theme-panel" method="post">
+      <input type="hidden" name="lang">
+      <fieldset class="theme-list">
+        <legend>博客主题</legend>
+        <label class="theme-option">
+          <img class="theme-preview" src="./assets/previews/studio.webp" width="960" height="675" alt="">
+          <input type="radio" name="preset" value="studio" >
+          <span><strong>Studio 原主题</strong><small>原版日夜配色</small></span>
+        </label>
+        <label class="theme-option">
+          <img class="theme-preview" src="./assets/previews/christmas.webp" width="960" height="675" alt="">
+          <input type="radio" name="preset" value="christmas" >
+          <span><strong>圣诞冬景</strong><small>松绿、暖金和莓红</small></span>
+        </label>
+      </fieldset>
+      <div class="actions theme-actions">
+        <button class="primary" type="submit">应用到本地博客</button>
+        <button class="secondary" type="button" data-preview-kind="theme">打开博客预览</button>
+        <button class="secondary" type="button" data-preview-kind="archive" hidden>下载原主题快照</button>
+      </div>
+    </form>
+</template>
+<template id="build">
+  <button type="button" class="secondary" data-return>返回编辑</button>
+  <div class="page-heading"><h1>文章预览</h1></div>
+  <p role="status" class="notice" data-build-status></p>
+  <div class="actions" data-build-actions hidden>
+    <button class="secondary" type="button" data-preview-kind="article" data-preview-lang="zh">中文预览</button>
+    <button class="secondary" type="button" data-preview-kind="article" data-preview-lang="en">English preview</button>
+    <button class="primary" type="button" data-preview-kind="patch">下载候选补丁</button>
+  </div>
+</template>
+</body>
+</html>
