@@ -3,7 +3,6 @@
   --fg: light-dark(#20352c, #fff5e5);
   --muted: light-dark(#3e5347, #c5d4c6);
   --garland-space: clamp(55px, 13.4vw, 156px);
-  scroll-padding-block-start: 80px;
   --line: light-dark(#a8b2a1, #738d7d);
   --edge: light-dark(#9b7a51, #a78b60);
   --accent: light-dark(#973640, #f3c37b);
@@ -71,7 +70,8 @@
 }
 
 [data-preset=christmas] .home-carousel,
-[data-preset=christmas] #main > .page {
+[data-preset=christmas] #main > .page,
+[data-preset=christmas] #main > .shell > .page {
   padding-block-start: var(--garland-space);
 }
 

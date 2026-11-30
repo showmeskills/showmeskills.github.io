@@ -19,9 +19,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--fg);cursor:pointer;font-size:19px}
 h1,h2{letter-spacing:-.05em;line-height:1.08;margin:0}
 h1{font-size:clamp(42px,5vw,76px);font-weight:850}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:15px;min-height:48px;padding:10px 20px;border:1px solid transparent;border-radius:5px;background:var(--action);color:var(--action-ink);font-weight:850;cursor:pointer;text-align:center}
-.button:hover{background:var(--action-hover)}
 .button:disabled{cursor:wait;opacity:.65}
+a.button{color:var(--action-ink)}
 .page h2{font-size:clamp(29px,3.1vw,50px);font-weight:850}
 .lead,.muted{color:var(--muted)}
 .text-link:hover,.entries a:hover{color:var(--accent)}
@@ -49,6 +48,7 @@ h1{font-size:clamp(42px,5vw,76px);font-weight:850}
 .entries article{border-top:1px solid var(--line);padding-block:22px}
 .entries small{color:var(--muted)}
 .entries h2{font-size:clamp(25px,3vw,39px);margin-top:8px}
+.project-case-links{display:flex;flex-wrap:wrap;gap:0 20px;padding:0;margin-block:14px 0;list-style:none}
 .film-talk{max-width:880px;scroll-margin-block-start:95px}
 .film-player{position:relative}
 .film-talk video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;border-radius:10px;background:#111}
@@ -95,10 +95,9 @@ h1{font-size:clamp(42px,5vw,76px);font-weight:850}
 .contact-page .contact-actions{margin-top:16px}
 .contact-card fieldset{border:0;padding:0;margin:0;min-width:0}
 #chat-handoff{width:fit-content;margin-top:8px}
-.secondary{padding:8px 14px;min-height:44px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:4px;cursor:pointer}
 .secondary[aria-pressed=true]{border-color:var(--ice);color:var(--ice);font-weight:800}
 .contact-card label{display:block;font-weight:750;margin-block:10px 4px}
-.contact-card :is(input:not([type=checkbox]),textarea){display:block;width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:9px 12px}
+.contact-card :is(input:not([type=checkbox]),textarea:not([aria-hidden=true])){display:block;width:100%;min-width:0;min-height:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:9px 12px}
 .contact-card .consent{display:flex;gap:8px;align-items:start;margin-block:16px;font-size:14px}
 .consent input{margin-top:.45em}
 .talia-phone{
@@ -170,6 +169,7 @@ h1{font-size:clamp(42px,5vw,76px);font-weight:850}
 }
 .talia-launcher:hover{background:var(--action-hover)}
 .talia-launcher[aria-expanded=true]{visibility:hidden}
+body:has(.talia-launcher) .footer{padding-block-end:calc(max(16px,env(safe-area-inset-bottom)) + 64px)}
 body:has(.talia-launcher) .analytics-preferences{inset-block-end:calc(max(16px,env(safe-area-inset-bottom)) + 64px)}
 body:has(.talia-window[open]) .analytics-preferences{visibility:hidden}
 body:has(.talia-window[open]) .site-toast{inset-block: max(16px,env(safe-area-inset-top)) auto}
@@ -222,4 +222,13 @@ body:has(.talia-window[open]) .site-toast{inset-block: max(16px,env(safe-area-in
 @media(max-width:440px){
 .form-row{grid-template-columns:1fr}
 .form-row .button{justify-self:start}
+}
+
+html {scroll-padding-block-start:80px}
+.Mui-focusVisible {
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+@media (forced-colors:active) {
+  :is(a,button,input,textarea,summary):focus-visible,.Mui-focusVisible {outline-color:Highlight}
 }

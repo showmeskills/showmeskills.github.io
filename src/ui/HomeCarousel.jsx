@@ -1,4 +1,7 @@
 'use client'
+import SiteLink from './SiteLink'
+import Button from '@mui/material/Button'
+import IconButton from '@mui/material/IconButton'
 import {useRef, useState} from 'react'
 import {adjacentSlide, swipeStep} from './carousel.mjs'
 import ProjectSnapshots from './ProjectSnapshots'
@@ -62,22 +65,22 @@ export default function HomeCarousel({slides, copy, locale}) {
       <div className="carousel-copy">
         <h2>{slide.title}</h2>
         <p className="carousel-description">{slide.summary}</p>
-        <a href={slide.href}>{copy.viewProject} <i className="ph ph-arrow-up-right" aria-hidden="true" /></a>
+        <Button component={SiteLink} variant="contained" href={slide.href}>{copy.viewProject} <i className="ph ph-arrow-up-right" aria-hidden="true" /></Button>
       </div>
     </div>
     <div className="carousel-controls">
       <div className="carousel-pickers">
-        {slides.map((item, index)=><button key={item.href} type="button" aria-pressed={active === index}
-          aria-controls="featured-slide" onClick={()=>setActive(index)}>{item.title}</button>)}
+        {slides.map((item, index)=><Button key={item.href} type="button" aria-pressed={active === index}
+          aria-controls="featured-slide" onClick={()=>setActive(index)}>{item.title}</Button>)}
       </div>
-      <button className="carousel-arrow carousel-prev" type="button" aria-label={copy.previousSlide}
-        aria-controls="featured-slide" onClick={()=>step(-1)}><i className="ph ph-arrow-left" aria-hidden="true" /></button>
+      <IconButton className="carousel-arrow carousel-prev" type="button" aria-label={copy.previousSlide}
+        aria-controls="featured-slide" onClick={()=>step(-1)}><i className="ph ph-arrow-left" aria-hidden="true" /></IconButton>
       <p className="carousel-count" role="status" aria-atomic="true">
         <span aria-hidden="true">{active + 1} / {slides.length}</span>
         <span className="visually-hidden">{slide.title}, {active + 1} / {slides.length}</span>
       </p>
-      <button className="carousel-arrow carousel-next" type="button" aria-label={copy.nextSlide}
-        aria-controls="featured-slide" onClick={()=>step(1)}><i className="ph ph-arrow-right" aria-hidden="true" /></button>
+      <IconButton className="carousel-arrow carousel-next" type="button" aria-label={copy.nextSlide}
+        aria-controls="featured-slide" onClick={()=>step(1)}><i className="ph ph-arrow-right" aria-hidden="true" /></IconButton>
     </div>
   </section>
 }

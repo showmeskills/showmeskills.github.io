@@ -1,4 +1,6 @@
 'use client'
+import SiteLink from './SiteLink'
+import IconButton from '@mui/material/IconButton'
 import {useEffect,useRef,useState} from 'react'
 import {useRouter} from 'next/navigation'
 import {base} from '@/site.mjs'
@@ -72,10 +74,10 @@ export default function TaliaLauncher({label,title,closeLabel,loading,unavailabl
   }
 
   return <>
-    <button type="button" ref={launcher} className="talia-launcher" aria-label={label}
+    <IconButton type="button" ref={launcher} className="talia-launcher" aria-label={label}
       aria-haspopup="dialog" aria-expanded={expanded} aria-controls="talia-window" onClick={open}>
       <i className="ph ph-chat-circle-dots" aria-hidden="true" />
-    </button>
+    </IconButton>
     <dialog className="talia-window" id="talia-window" aria-labelledby="talia-window-title" ref={dialog}
       onClose={closed} onKeyDown={event=>{
         if(event.key==='Escape' && !event.defaultPrevented){
@@ -85,13 +87,13 @@ export default function TaliaLauncher({label,title,closeLabel,loading,unavailabl
       }}>
       <header className="talia-window-header">
         <h2 id="talia-window-title">{title}</h2>
-        <button className="talia-control" type="button" ref={closeButton} aria-label={closeLabel}
-          onClick={()=>dialog.current.close()}><i className="ph ph-x" aria-hidden="true" /></button>
+        <IconButton className="talia-control" type="button" ref={closeButton} aria-label={closeLabel}
+          onClick={()=>dialog.current.close()}><i className="ph ph-x" aria-hidden="true" /></IconButton>
       </header>
       <div className="talia-window-body">
         {(!online || failed || !ready)&&<p role="status">
           {!online?offline:failed?unavailable:loading}
-          {(!online || failed)&&<> <a className="text-link" href={base+contactPath}>{contactLabel}</a></>}
+          {(!online || failed)&&<> <SiteLink className="text-link" href={base+contactPath}>{contactLabel}</SiteLink></>}
         </p>}
         <div hidden={!ready}>{children}</div>
       </div>

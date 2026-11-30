@@ -2,7 +2,7 @@
   "site": {
     "title": "Terry Yan | Full Stack Developer & AI Developer",
     "description": "Sydney-based full stack developer building web apps with React, Next.js, Go and Python. Explore Terry Yan’s AI support projects and engineering articles.",
-    "name": "Terry Yan",
+    "name": "Terry",
     "studio": "Engineering Studio",
     "location": "Australia",
     "continueEnglish": "Continue to the English page",
@@ -21,7 +21,7 @@
     "offlineBody": "This page needs a connection or hasn’t been saved on this device yet.",
     "retry": "Try again",
     "allWriting": "All writing",
-    "rssTitle": "Terry Yan · Writing",
+    "rssTitle": "Terry · Writing",
     "theme": "Theme",
     "automaticTheme": "Switch automatically by local time"
   },
@@ -64,8 +64,8 @@
     "projects": {
       "title": "Selected projects",
       "description": "Architecture and delivery work across content platforms, enterprise UI and messaging.",
-      "seoTitle": "AI Character Chat & Web Engineering Projects",
-      "seoDescription": "Explore With U, an AI companion chat design case, alongside headless CMS and enterprise micro frontend projects."
+      "seoTitle": "Enterprise Micro Frontends & Talia Voice AI",
+      "seoDescription": "See Terry Yan’s role, technical decisions and verification evidence for an enterprise micro frontend migration and his live Talia voice assistant."
     },
     "films": {
       "title": "AI Videos",
@@ -206,7 +206,7 @@
     },
     "frontend": {
       "title": "Enterprise micro frontends",
-      "body": "Worked on a migration from an Angular application to a micro frontend shell. Built cross-framework components, route guards and resilient error states.",
+      "body": "An enterprise team moved an existing Angular application into a single-spa shell so legacy routes and new modules could run together during the migration.",
       "showcase": {
         "summary": "Move an Angular application into a micro frontend shell with shared components and route guards.",
         "diagram": "Micro frontend migration",
@@ -215,6 +215,46 @@
           "React and Angular",
           "Shared components"
         ]
+      },
+      "sections": [
+        [
+          "My role",
+          "I contributed to requirements and technical reviews, built reusable Angular Web Components and React components, and designed route guards and lazy loading for both frameworks. I also fixed issues when using Angular Web Components in React and across browser versions."
+        ],
+        [
+          "Technical decisions",
+          "We kept Angular at the core of the migration and integrated other modules through single-spa. Web Components gave React a browser-native way to reuse shared Angular UI. Route guards handled entry checks. Lazy loading deferred a module until its route was needed."
+        ],
+        [
+          "Delivery and verification",
+          "I implemented React error feedback for HTTP 401, 403, 404 and 500 and kept the interface usable when an API failed to respond. I used Sentry reports to trace and fix issues such as null or undefined values. The public engineering note explains how to check deep links, lazy loading and error recovery during a migration. Internal acceptance reports and performance measurements are unavailable for public review."
+        ]
+      ],
+      "links": {
+        "evidence": "Read the migration engineering note",
+        "contact": "Contact me about a role"
+      }
+    },
+    "talia": {
+      "title": "Talia voice assistant",
+      "body": "A live assistant on my portfolio that lets visitors record and preview a voice question, then receive a transcript and a text reply. Visitors can also send me a private message.",
+      "sections": [
+        [
+          "My role",
+          "I defined the recording, preview and send experience, Talia’s multilingual support role, and the rules for questions that need a personal reply. I chose the frontend and backend stack and set the acceptance criteria for local and production verification."
+        ],
+        [
+          "Technical decisions",
+          "The Next.js site handles recording and playback. A separate Go API verifies Google reCAPTCHA and issues a session. Text and voice share session, rate and concurrency limits. A clip is capped at 20 seconds and sent after the visitor confirms. Whisper transcribes it and Gemma generates a text answer. If voice fails, visitors can type or leave a message. The API saves messages in SQLite and Telegram sends me the category and reference."
+        ],
+        [
+          "Delivery and verification",
+          "English and Chinese voice requests returned HTTP 200 in local iOS Simulator Safari and Android Emulator Chrome using synthetic audio. Both displayed live Whisper transcripts and Gemma replies. On the live site, we separately verified real reCAPTCHA, bilingual Gemma replies, same-session handoff and both Telegram categories on the phone. The full voice flow on physical phones at the production URL remains pending."
+        ]
+      ],
+      "links": {
+        "evidence": "Try Talia on the contact page",
+        "contact": "Discuss a project with me"
       }
     },
     "support": {

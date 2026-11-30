@@ -1,7 +1,8 @@
+import SiteLink from './SiteLink'
 import {notFound} from 'next/navigation'
-import {base,absolute,localized,metadataFor} from '@/site.mjs'
+import {base,absolute,localized,metadataFor,seoName} from '@/site.mjs'
 import {dictionary,locales,pagePath} from '@/i18n/dictionaries.mjs'
-import {featuredProjects} from '@/content/projects.mjs'
+import {projectCatalog} from '@/content/projects.mjs'
 import Contact from './Contact'
 import FilmPlayer from './FilmPlayer'
 import Home from './Home'
@@ -29,7 +30,7 @@ function pageContent(locale,segments){
 export function localizedMetadata({locale,segments}){
   const {page,post,path,copy,title,description}=pageContent(locale,segments)
   const pageCopy=page&&!post?copy.pages[page]:undefined
-  const searchTitle=page?(pageCopy?.seoTitle??title)+' | '+copy.site.name:title
+  const searchTitle=page?(pageCopy?.seoTitle??title)+' | '+seoName:title
   return metadataFor(path,locale,searchTitle,pageCopy?.seoDescription??description,['privacy','contact'].includes(page))
 }
 
@@ -39,11 +40,11 @@ export function LocalizedPage({locale,segments}){
   if(!page)return <Home locale={locale} copy={copy}/>
   if(page==='contact')return <Contact copy={copy}/>
   if(post){
-    const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,inLanguage:locales[locale].tag,author:{'@type':'Person',name:copy.site.name,url:absolute(localized('/about/',locale))},mainEntityOfPage:absolute(localized(path,locale))}
+    const schema={'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,inLanguage:locales[locale].tag,author:{'@type':'Person',name:seoName,url:absolute(localized('/about/',locale))},mainEntityOfPage:absolute(localized(path,locale))}
     return <article className="shell page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
       <div className="prose">
-        <a className="text-link" href={url('/writing/')}>{copy.site.allWriting}</a>
+        <SiteLink className="text-link" href={url('/writing/')}>{copy.site.allWriting}</SiteLink>
         <h1>{title}</h1><p className="lead">{description}</p>
         {post.sections.map(([heading,body])=><section key={heading}><h2>{heading}</h2><p>{body}</p></section>)}
       </div>
@@ -67,18 +68,26 @@ export function LocalizedPage({locale,segments}){
   return <section className={'shell page'+(page==='privacy'?' prose':'')}>
     <h1>{title}</h1><p className="lead">{description}</p>
     {page==='writing'&&<div className="entries">{Object.entries(copy.articles).map(([slug,item])=><article key={slug}>
-      <small>{item.tag}</small><h2><a href={url('/writing/'+slug+'/')}>{item.title}</a></h2><p>{item.intro}</p>
+      <small>{item.tag}</small><h2><SiteLink href={url('/writing/'+slug+'/')}>{item.title}</SiteLink></h2><p>{item.intro}</p>
     </article>)}</div>}
-    {page==='projects'&&<div className="entries">{Object.entries(copy.projects).map(([key,item])=><article key={key} id={'project-'+key}>
-      <small>{featuredProjects[key].stack}</small><h2>{item.title}</h2><p>{item.body}</p>
-      {featuredProjects[key].screens && <ProjectSnapshots screens={featuredProjects[key].screens}
-        labels={item.showcase.screenLabels} highlights={item.highlights}
-        title={featuredProjects[key].stack} locale={locale}/>}
-    </article>)}</div>}
+    {page==='projects'&&<div className="entries">{Object.entries(copy.projects).map(([key,item])=>{
+      const {stack,screens,links}=projectCatalog[key]
+      return <article key={key} id={'project-'+key}>
+        <small>{stack}</small><h2>{item.title}</h2><p>{item.body}</p>
+        {item.sections&&<div className="prose">
+          {item.sections.map(([heading,body])=><section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}
+          <ul className="project-case-links">
+            {Object.entries(links).map(([kind,href])=><li key={kind}><SiteLink className="text-link" href={url(href)}>{item.links[kind]}</SiteLink></li>)}
+          </ul>
+        </div>}
+        {screens&&<ProjectSnapshots screens={screens} labels={item.showcase.screenLabels}
+          highlights={item.highlights} title={stack} locale={locale}/>}
+      </article>
+    })}</div>}
     {page==='films'&&<section className="film-talk" id="terry-talk" aria-labelledby="terry-talk-title">
         <h2 id="terry-talk-title">{copy.speech.title}</h2>
         <p className="prose">{copy.speech.description}</p>
-        <FilmPlayer locale={locale} src={filmVideo} poster={base+'/video/ai-in-everyday-work-poster.webp'}
+        <FilmPlayer locale={locale} src={filmVideo} captions={base+'/video/ai-in-everyday-work-'+locale+'.vtt'} poster={base+'/video/ai-in-everyday-work-poster.webp'}
           label={copy.speech.playerLabel} enableSoundLabel={copy.speech.enableSoundLabel}
           restartLabel={copy.speech.restartLabel} />
         <details className="prose">

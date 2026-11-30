@@ -2,7 +2,7 @@
   "site": {
     "title": "Terry Yan｜全栈开发与 AI 应用开发",
     "description": "Terry Yan 是悉尼的全栈开发工程师，使用 React、Next.js、Go 和 Python 构建 Web 应用。查看 AI 客服项目和工程文章。",
-    "name": "Terry Yan",
+    "name": "Terry",
     "studio": "工程工作室",
     "location": "澳大利亚",
     "continueEnglish": "继续浏览英文页面",
@@ -21,7 +21,7 @@
     "offlineBody": "此页面需要联网，或尚未保存在此设备上。",
     "retry": "重试",
     "allWriting": "所有文章",
-    "rssTitle": "Terry Yan · 文章",
+    "rssTitle": "Terry · 文章",
     "theme": "主题",
     "automaticTheme": "按本地时间自动切换"
   },
@@ -64,8 +64,8 @@
     "projects": {
       "title": "精选项目",
       "description": "覆盖内容平台、企业级界面和消息系统的架构与交付实践。",
-      "seoTitle": "AI 角色聊天与 Web 工程项目",
-      "seoDescription": "查看 With U 的 AI 角色陪伴聊天设计案例，以及无头 CMS 和企业微前端项目。"
+      "seoTitle": "企业微前端与 Talia AI 语音客服",
+      "seoDescription": "了解 Terry Yan 在企业微前端迁移和已上线的 Talia 语音客服项目中的职责、技术取舍与验证结果。"
     },
     "films": {
       "title": "AI 视频",
@@ -206,7 +206,7 @@
     },
     "frontend": {
       "title": "企业级微前端",
-      "body": "参与将 Angular 应用迁移至微前端主应用，开发跨框架组件、路由守卫和错误恢复体验。",
+      "body": "企业团队将现有 Angular 应用迁入 single-spa 基座，让旧路由和新模块在迁移期间可以并行运行。",
       "showcase": {
         "summary": "把 Angular 应用迁入微前端基座，复用跨框架组件并通过路由守卫控制访问。",
         "diagram": "微前端迁移",
@@ -215,6 +215,46 @@
           "React 与 Angular",
           "共享组件"
         ]
+      },
+      "sections": [
+        [
+          "我的职责",
+          "我参与需求细化和技术评审，开发可复用的 Angular Web Components 和 React 组件，为两种框架设计路由守卫和按需加载，并修复 Angular Web Components 在 React 和不同浏览器版本中的兼容问题。"
+        ],
+        [
+          "技术取舍",
+          "团队保留 Angular 作为迁移核心，通过 single-spa 接入其他模块。共享的 Angular 界面以 Web Components 复用，React 可以通过浏览器原生方式使用。路由守卫负责入口校验，模块在访问对应路由时按需加载。"
+        ],
+        [
+          "交付与验证",
+          "我为 React 实现了 HTTP 401、403、404 和 500 的错误提示，并处理接口无响应时的界面回退。我根据 Sentry 报告定位并修复过空值与未定义值问题。公开工程笔记说明了迁移时如何检查深链接、按需加载和错误恢复。内部验收报告与性能指标暂无可公开材料。"
+        ]
+      ],
+      "links": {
+        "evidence": "查看微前端迁移笔记",
+        "contact": "联系我聊招聘机会"
+      }
+    },
+    "talia": {
+      "title": "Talia 语音客服",
+      "body": "我的作品集上已上线的语音客服。访客可以录制并试听问题，发送后看到转写和文字回复，也可以给我私下留言。",
+      "sections": [
+        [
+          "我的职责",
+          "我定义了录音、试听和发送流程，确定了 Talia 的多语言客服定位，以及哪些问题需要引导访客联系我本人。我选定前后端技术方案，并制定本地和正式环境的验收条件。"
+        ],
+        [
+          "技术取舍",
+          "Next.js 负责浏览器录音和试听，独立的 Go API 校验 Google reCAPTCHA 并签发会话。语音与文字共用会话校验、限流和并发额度。单条录音最多 20 秒，确认发送后由 Whisper 转写，再由 Gemma 生成文字回复。语音失败时，访客可以改用文字或留言。留言写入 SQLite，Telegram 向我推送分类和编号。"
+        ],
+        [
+          "交付与验证",
+          "本地 iOS 模拟器 Safari 与 Android 模拟器 Chrome 分别使用合成音频测试了中英文流程，语音请求均返回 HTTP 200，页面显示真实 Whisper 转写和 Gemma 回复。正式站已另行验证真实 reCAPTCHA、中英文 Gemma 回复、同一会话一键转留言，以及手机收到正确分类的 Telegram 通知。正式域名下的真机完整语音验收仍待完成。"
+        ]
+      ],
+      "links": {
+        "evidence": "在联系页体验 Talia",
+        "contact": "联系我聊项目合作"
       }
     },
     "support": {

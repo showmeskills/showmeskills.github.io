@@ -1,4 +1,5 @@
 'use client'
+import IconButton from '@mui/material/IconButton'
 import {useEffect,useState} from 'react'
 
 export function PwaBoot({base}) {
@@ -19,7 +20,7 @@ export function InstallButton({label}) {
     return ()=>{window.removeEventListener('beforeinstallprompt',available);window.removeEventListener('appinstalled',installed)}
   },[])
   if (!prompt) return null
-  return <button className="icon install" type="button" aria-label={label} title={label} onClick={async()=>{
+  return <IconButton className="icon install" type="button" aria-label={label} title={label} onClick={async()=>{
     try {await prompt.prompt()} finally {setPrompt(null)}
-  }}><i className="ph ph-download-simple" aria-hidden="true"/></button>
+  }}><i className="ph ph-download-simple" aria-hidden="true"/></IconButton>
 }
