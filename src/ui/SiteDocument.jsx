@@ -7,6 +7,9 @@ import {dictionary,locales} from '@/i18n/dictionaries.mjs'
 import SiteHeader from './SiteHeader'
 import Analytics from './Analytics'
 import {PwaBoot} from './Pwa'
+import {ContactSurface} from './Contact'
+import TaliaLauncher from './TaliaLauncher'
+import assistant from '../i18n/contact-assistant.json'
 import {automaticTheme,readThemePreference} from './theme.mjs'
 const themeInit=`document.documentElement.dataset.theme=(${readThemePreference.toString()})()??(${automaticTheme.toString()})()`
 const themeCanvas=`
@@ -15,7 +18,8 @@ const themeCanvas=`
   @media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:var(--night-bg)}}
 `
 export default function SiteDocument({locale,page='/',children}) {
-  const {site,nav,analytics}=dictionary(locale)
+  const copy=dictionary(locale)
+  const {site,nav,analytics,contact}=copy
   const languages=Object.entries(locales).map(([id,{tag,short,label}])=>({id,tag,short,label}))
   return <html lang={locales[locale].tag} suppressHydrationWarning>
     <head>
@@ -28,6 +32,11 @@ export default function SiteDocument({locale,page='/',children}) {
       <main id="main">{children}</main>
       <footer className="shell footer"><span>{site.name} · {site.location}</span><a href={base+localized('/privacy/',locale)}>{nav.privacy}</a><Analytics copy={analytics} /></footer>
       <PwaBoot base={base} />
+      {page!=='/contact/'&&<TaliaLauncher label={contact.askAI} title={assistant.widgetTitle}
+        closeLabel={site.close} loading={contact.widgetLoading} unavailable={copy.contactStatus.aiUnavailable} offline={site.offlineTitle}
+        contactPath={localized('/contact/',locale)} contactLabel={nav.contact}>
+        <ContactSurface copy={copy} chatOnly />
+      </TaliaLauncher>}
       <div className="site-toast" id="site-toast">
         <i className="ph" aria-hidden="true" hidden />
         <p role="status" aria-atomic="true"></p>

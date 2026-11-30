@@ -247,6 +247,8 @@
     "collaboration": "项目合作",
     "general": "其他留言",
     "leaveMessage": "给 Terry 留言",
+    "widgetVerificationIntro": "完成验证后即可和 Talia 聊天。",
+    "widgetLoading": "正在打开 Talia…",
     "aiRepresentative": "Terry 的 AI 代表",
     "conversation": "对话",
     "question": "你的问题",

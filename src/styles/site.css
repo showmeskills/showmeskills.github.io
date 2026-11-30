@@ -157,6 +157,51 @@ h1{font-size:clamp(42px,5vw,76px);font-weight:850}
 .talia-voice-status,.talia-voice-note{margin:5px 3px 0;font-size:11px;line-height:1.4;color:var(--muted)}
 .talia-voice-status:empty{display:none}
 .talia-voice-status:not(:empty){color:var(--fg);font-weight:750}
+.talia-launcher,.talia-window{
+  --talia-edge:max(16px,env(safe-area-inset-right));
+  --talia-bottom:max(16px,env(safe-area-inset-bottom));
+  position:fixed;inset-inline-end:var(--talia-edge);
+  inset-block-end:var(--talia-bottom);z-index:8;
+}
+.talia-launcher{
+  display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--line);
+  border-radius:50%;background:var(--action);color:var(--action-ink);font-size:27px;
+  box-shadow:0 6px 22px #0003;cursor:pointer;
+}
+.talia-launcher:hover{background:var(--action-hover)}
+.talia-launcher[aria-expanded=true]{visibility:hidden}
+body:has(.talia-launcher) .analytics-preferences{inset-block-end:calc(max(16px,env(safe-area-inset-bottom)) + 64px)}
+body:has(.talia-window[open]) .analytics-preferences{visibility:hidden}
+body:has(.talia-window[open]) .site-toast{inset-block: max(16px,env(safe-area-inset-top)) auto}
+.talia-window{
+  inset-block-start:auto;inset-inline-start:auto;margin:0;padding:0;
+  width:min(432px,calc(100% - 32px));max-width:none;
+  max-height:calc(var(--talia-viewport-height,100dvh) - 32px);
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  color:var(--fg);background:var(--surface);box-shadow:0 18px 52px #0004;
+}
+.talia-window[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.talia-window-header{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:6px 12px 6px 16px;border-bottom:1px solid var(--line);
+}
+.talia-window-header h2{font-size:20px;letter-spacing:-.025em}
+.talia-window-body{min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px}
+.talia-window .gate{margin-top:0;padding:14px}
+.talia-window .gate h2{font-size:21px;letter-spacing:-.025em}
+.talia-window .talia-phone{
+  width:100%;height:clamp(190px,calc(var(--talia-viewport-height,100dvh) - 230px),410px);
+  grid-template-rows:minmax(0,1fr) auto;margin-top:0;border-radius:14px;
+}
+.talia-window .talia-header{display:none}
+@media(max-width:600px){
+  .talia-window{
+    inset-inline:0;inset-block-end:var(--talia-keyboard,0px);width:100%;
+    padding-bottom:env(safe-area-inset-bottom);
+    max-height:calc(var(--talia-viewport-height,100dvh) - 12px);
+    border-radius:20px 20px 0 0;
+  }
+}
 @media(max-width:480px){
   .talia-phone{height:clamp(410px,64svh,575px);border-radius:22px}
 }

@@ -3,16 +3,23 @@ import assistant from '../i18n/contact-assistant.json'
 
 const api=process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV==='development'?'http://127.0.0.1:8080':'')
 export default function Contact({copy}) {
+  return <div className="shell"><section className="page contact-page">
+    <h1>{copy.contact.title}</h1>
+    <p className="lead">{copy.contact.intro}</p>
+    <ContactSurface copy={copy} />
+    <ContactBoot />
+  </section></div>
+}
+
+export function ContactSurface({copy,chatOnly=false}) {
   const {contact,contactStatus}=copy
-  return (<><div className="shell"><section className="page contact-page" id="contact-app" data-api={api} data-status-copy={JSON.stringify({...contactStatus,assistant:assistant.name,emailOptional:contact.email})}>
-  <h1>{contact.title}</h1>
-  <p className="lead">{contact.intro}</p>
-  <div className="contact-actions">
+  return <div id="contact-app" data-api={api} data-status-copy={JSON.stringify({...contactStatus,assistant:assistant.name,emailOptional:contact.email})}>
+  {!chatOnly&&<div className="contact-actions">
     <button type="button" className="secondary" data-category="recruitment" aria-pressed="false">{contact.recruitment}</button>
     <button type="button" className="secondary" data-category="collaboration" aria-pressed="false">{contact.collaboration}</button>
     <button type="button" className="secondary" data-category="general" aria-pressed="false">{contact.general}</button>
     <button type="button" className="secondary" id="show-chat" aria-pressed="false">{contact.askAI}</button>
-  </div>
+  </div>}
     <section id="chat-panel" className="talia-phone" aria-labelledby="talia-name" hidden>
       <header className="talia-header">
         <span className="talia-avatar" aria-hidden="true">T</span>
@@ -40,7 +47,7 @@ export default function Contact({copy}) {
         <p id="voice-note" className="talia-voice-note" hidden>{contact.voiceNote}</p>
       </form>
     </section>
-    <section id="message-panel" className="contact-card" hidden><h2 id="message-title">{contact.leaveTitle}</h2>
+    {!chatOnly&&<section id="message-panel" className="contact-card" hidden><h2 id="message-title">{contact.leaveTitle}</h2>
       <form id="message-form">
         <fieldset>
         <label htmlFor="message">{contact.message}</label><textarea id="message" name="message" rows="4" required maxLength="2000"></textarea>
@@ -49,14 +56,12 @@ export default function Contact({copy}) {
           <button className="button" type="submit" disabled={!api}>{contact.submit}</button>
         </fieldset>
       </form>
-    </section>
+    </section>}
   <div className="gate" id="verification" hidden={!!api}>
     <h2>{contact.verification}</h2>
-    <p>{contact.verificationIntro}</p>
+    <p>{chatOnly?contact.widgetVerificationIntro:contact.verificationIntro}</p>
     {api ? <><button className="button" id="verify" type="button">{contact.verify}</button><div id="challenge"></div></> : <p>{contact.unavailable}<a className="text-link" href="https://github.com/showmeskills">GitHub</a>.</p>}
   </div>
   <p role="status" id="contact-status" tabIndex={-1}></p>
-</section></div>
-
-<ContactBoot /></>)
+  </div>
 }

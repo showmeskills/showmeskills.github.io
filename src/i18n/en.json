@@ -247,6 +247,8 @@
     "collaboration": "Project collaboration",
     "general": "Other message",
     "leaveMessage": "Leave a message",
+    "widgetVerificationIntro": "Complete the check to chat with Talia.",
+    "widgetLoading": "Opening Talia…",
     "aiRepresentative": "Terry’s AI representative",
     "conversation": "Conversation",
     "question": "Your question",
