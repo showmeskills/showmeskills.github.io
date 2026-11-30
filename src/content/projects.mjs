@@ -17,3 +17,21 @@ export const featuredProjects = {
     icons: ['layout', 'plugs-connected', 'squares-four'],
   },
 }
+
+export const projectCatalog = {
+  ...featuredProjects,
+  frontend: {
+    ...featuredProjects.frontend,
+    links: {
+      evidence: '/writing/react-angular-micro-frontends/',
+      contact: '/contact/?tab=message&category=recruitment',
+    },
+  },
+  talia: {
+    stack: 'Next.js · Go · Whisper · Gemma · Telegram',
+    links: {
+      evidence: '/contact/',
+      contact: '/contact/?tab=message&category=collaboration',
+    },
+  },
+}

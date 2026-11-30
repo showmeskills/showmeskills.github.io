@@ -39,18 +39,22 @@ test('English uses /en across the site and old paths still resolve to English',a
 })
 
 test('homepage introduction focuses on capabilities and the banner covers real projects in both locales',async()=>{
-  const {featuredProjects}=await import('../src/content/projects.mjs')
+  const {featuredProjects,projectCatalog}=await import('../src/content/projects.mjs')
   for(const locale of Object.keys(locales)){
     const {home,projects}=dictionary(locale)
     assert.doesNotMatch(home.byline,/terry yan|full[ -]stack|全栈/i)
-    assert.deepEqual(Object.keys(projects).sort(),Object.keys(featuredProjects).sort())
-    for(const [key,project] of Object.entries(projects)){
-      const {icons,screens}=featuredProjects[key]
+    assert.deepEqual(Object.keys(projects).sort(),Object.keys(projectCatalog).sort())
+    for(const [key,{icons,screens}] of Object.entries(featuredProjects)){
+      const project=projects[key]
       if(screens){
         assert.deepEqual(Object.keys(project.showcase.screenLabels),screens.map(screen=>screen.id))
       }else{
         assert.equal(project.showcase.steps.length,icons.length,key)
       }
+    }
+    for(const key of ['frontend','talia']){
+      assert.equal(projects[key].sections.length,3,key)
+      assert.deepEqual(Object.keys(projects[key].links),Object.keys(projectCatalog[key].links))
     }
   }
 })

@@ -42,10 +42,10 @@
 .desktop-nav {margin-inline-start: auto; display: flex; align-items: center; gap: clamp(10px, 2vw, 30px)}
 .desktop-nav a {display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font-weight: 750}
 .desktop-nav i {display: none}
-.desktop-nav a:is(:hover,[aria-current]), .header-action:hover, .desktop-language summary:hover {color: var(--accent)}
+.desktop-nav a:is(:hover,[aria-current]), .header-action:hover {color: var(--accent)}
 
 .studio-controls {display: flex; align-items: center; gap: 6px; border-inline-start: 1px solid var(--edge); padding-inline-start: 12px}
-.header-action, .desktop-language summary {
+.header-action {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -61,45 +61,9 @@
   cursor: pointer;
 }
 
-.header-action i, .desktop-language summary i:first-child {font-size: 21px}
-.header-action:focus-visible, .desktop-language summary:focus-visible {outline: 2px solid var(--accent); outline-offset: 2px}
+.header-action i {font-size: 21px}
+.header-action:focus-visible {outline: 2px solid var(--accent); outline-offset: 2px}
 .mobile-language, .studio-menu {display: none}
-.desktop-language {position: relative}
-.desktop-language summary {list-style: none}
-.desktop-language summary::-webkit-details-marker {display: none}
-.desktop-language .language-options {
-  position: absolute;
-  inset: calc(100% + 8px) 0 auto auto;
-  min-width: 164px;
-  padding: 5px;
-  border: 1px solid var(--edge);
-  background: var(--header);
-}
-
-.language-options a {display: flex; justify-content: space-between; align-items: center; gap: 15px; min-height: 44px; padding: 7px 11px; font-weight: 750}
-.language-options a:is(:hover,[aria-current]) {background: var(--surface); color: var(--accent)}
-.language-dialog {width: min(92vw,390px); padding: 0; border: 1px solid var(--edge); background: var(--surface); color: var(--fg)}
-.language-dialog::backdrop, .mobile-drawer::backdrop {background: #09070bb0}
-.language-dialog section {padding: 18px}
-.language-dialog-header, .drawer-heading {display: flex; align-items: center; justify-content: space-between; gap: 16px}
-.language-dialog-header {margin-bottom: 10px}
-.language-dialog h2, .drawer-heading h2 {font-size: 24px}
-
-.mobile-drawer {
-  position: fixed;
-  inset: 0 auto 0 0;
-  width: min(84vw,328px);
-  max-width: none;
-  height: 100dvh;
-  max-height: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-inline-end: 1px solid var(--edge);
-  background: var(--header);
-  color: var(--fg);
-}
-
 .drawer-panel {padding: 16px}
 .drawer-heading {border-bottom: 1px solid var(--line); padding-bottom: 12px}
 .drawer-nav {display: grid; margin-block-start: 10px}

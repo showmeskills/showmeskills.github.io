@@ -1,5 +1,5 @@
 export const publicProfile = {
-  name: 'Terry Yan',
+  name: 'Terry',
   location: 'Sydney, Australia',
   introduction: 'A full-stack engineer working across enterprise web platforms, real-time messaging and AI-assisted development.',
   skills: ['React','Angular','Next.js','TypeScript','Node.js','Go','Python'],

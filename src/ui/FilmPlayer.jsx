@@ -1,4 +1,5 @@
 'use client'
+import Button from '@mui/material/Button'
 
 import {useEffect,useRef,useState} from 'react'
 import {filmLanguageChange,matchingFilmTime} from '@/content/film-timeline.mjs'
@@ -23,7 +24,7 @@ function saveFilmPosition(locale,seconds){
   savePreference(progressPreference,JSON.stringify({locale,seconds}))
 }
 
-export default function FilmPlayer({locale,src,poster,label,enableSoundLabel,restartLabel}){
+export default function FilmPlayer({locale,src,poster,captions,label,enableSoundLabel,restartLabel}){
   const videoRef=useRef(null)
   const lastSilent=useRef(true)
   const [silent,setSilent]=useState(true)
@@ -65,6 +66,7 @@ export default function FilmPlayer({locale,src,poster,label,enableSoundLabel,res
       lastSilent.current=startSilent
       video.muted=startSilent
       if(startSilent)setSilent(true)
+      if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
       video.play().then(()=>{
         if(attempt===playbackAttempt)setSilent(lastSilent.current)
       }).catch(error=>{
@@ -128,15 +130,17 @@ export default function FilmPlayer({locale,src,poster,label,enableSoundLabel,res
       poster={poster} aria-label={label}
       onVolumeChange={({currentTarget})=>syncSound(currentTarget)}>
       <source src={src} type="video/mp4" />
+      <track kind="captions" src={captions} srcLang={locale==='zh'?'zh-Hans':locale}
+        label={locale==='zh'?'简体中文':'English'} />
       <a href={src}>{label}</a>
     </video>
     <div className="film-actions">
-      <button type="button" className="button film-restart" onClick={restart}>
+      <Button type="button" className="button film-restart" variant="contained" onClick={restart}>
         <i className="ph ph-arrow-counter-clockwise" aria-hidden="true" />{restartLabel}
-      </button>
-      {silent&&<button type="button" className="button film-sound" onClick={enableSound}>
+      </Button>
+      {silent&&<Button type="button" className="button film-sound" variant="contained" onClick={enableSound}>
         <i className="ph ph-speaker-high" aria-hidden="true" />{enableSoundLabel}
-      </button>}
+      </Button>}
     </div>
   </div>
 }

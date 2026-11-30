@@ -1,4 +1,5 @@
 'use client'
+import Button from '@mui/material/Button'
 import {useRef, useState} from 'react'
 import {base} from '@/site.mjs'
 
@@ -26,11 +27,11 @@ export default function ProjectSnapshots({screens, labels, highlights, title, lo
       })}
     </ul>
     {!compact && <div className="project-snapshot-pagination">
-      {screens.map(({id}, index)=><button key={id} type="button" aria-label={labels[id]}
+      {screens.map(({id}, index)=><Button key={id} type="button" aria-label={labels[id]}
         aria-current={active === index ? 'true' : undefined}
         onClick={()=>track.current.scrollTo({left: index * track.current.clientWidth})}>
         <span aria-hidden="true" />
-      </button>)}
+      </Button>)}
     </div>}
   </section>
 }

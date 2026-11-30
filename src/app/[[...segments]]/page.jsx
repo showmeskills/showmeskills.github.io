@@ -1,11 +1,18 @@
 import {LocalizedPage,localizedMetadata,staticPageParams} from '@/ui/LocalizedPage'
 import {dictionary,locales,pagePath,resolveRoute} from '@/i18n/dictionaries.mjs'
-import {base,localized} from '@/site.mjs'
+import {base,localized,seoName} from '@/site.mjs'
 
 export const dynamicParams=false
 export function generateStaticParams(){return staticPageParams()}
 export async function generateMetadata({params}){
-  return localizedMetadata(await resolveRoute(params))
+  const route=await resolveRoute(params)
+  const metadata=localizedMetadata(route)
+  const [page,slug]=route.segments
+  const article=page==='writing'&&slug?dictionary(route.locale).articles[slug]:null
+  if(!article?.seoTitle&&!article?.seoDescription)return metadata
+  const title=article.seoTitle?article.seoTitle+' | '+seoName:metadata.title
+  const description=article.seoDescription||metadata.description
+  return {...metadata,title,description,openGraph:{...metadata.openGraph,title,description}}
 }
 
 export default async function Page({params}){

@@ -153,3 +153,18 @@ test('film and language clicks survive same-tab navigation with source attributi
     assert.equal(storage.size,0)
   }
 })
+
+test('client routes send one explicit page view and flush the source click without a reload', () => {
+  const {analytics,browser}=setup(undefined,'/en/',undefined,'en')
+  analytics.setConsent('granted')
+  analytics.trackNavigation('project_click','/en/projects/')
+  browser.location=new URL('https://showmeskills.github.io/en/projects/?private=omitted')
+  analytics.trackPageView()
+  analytics.trackPageView()
+  analytics.flushNavigation()
+  assert.deepEqual(browser.dataLayer.filter(args=>args[0]==='event').map(args=>args[1]),[
+    'page_view','page_view','project_click',
+  ])
+  assert.equal(browser.dataLayer.find(args=>args[2]?.page_title&&args[1]==='page_view')[2].page_location,
+    'https://showmeskills.github.io/en/projects/')
+})

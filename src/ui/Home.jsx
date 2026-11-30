@@ -1,3 +1,5 @@
+import SiteLink from './SiteLink'
+import Button from '@mui/material/Button'
 import {base, localized} from '@/site.mjs'
 import {featuredProjects} from '@/content/projects.mjs'
 import HomeCarousel from './HomeCarousel'
@@ -24,14 +26,14 @@ export default function Home({locale, copy}) {
       <p>{home.byline}</p>
     </section>
     <section className="home-writing" aria-labelledby="home-writing-title">
-      <h2 id="home-writing-title"><a href={link('/writing/')}>{nav.writing}</a></h2>
+      <h2 id="home-writing-title"><SiteLink href={link('/writing/')}>{nav.writing}</SiteLink></h2>
       <ul>
         {Object.entries(articles).map(([slug, post])=><li key={slug}>
-          <a href={link('/writing/' + slug + '/')}>
+          <SiteLink href={link('/writing/' + slug + '/')}>
             <span className="writing-tag">{post.tag}</span>
             <div><strong>{post.title}</strong><p>{post.intro}</p></div>
             <i aria-hidden="true" className="ph ph-arrow-up-right" />
-          </a>
+          </SiteLink>
         </li>)}
       </ul>
     </section>
@@ -41,8 +43,8 @@ export default function Home({locale, copy}) {
         <p>{home.sponsorIntro}</p>
       </div>
       <div className="contact-actions">
-        <a className="button" href={link('/contact/') + '?tab=message&category=recruitment'}>{copy.contact.recruitment}</a>
-        <a className="secondary" href={link('/contact/') + '?tab=message&category=collaboration'}>{copy.contact.collaboration}</a>
+        <Button component={SiteLink} variant="contained" className="button" href={link('/contact/') + '?tab=message&category=recruitment'}>{copy.contact.recruitment}</Button>
+        <Button component={SiteLink} variant="outlined" className="secondary" href={link('/contact/') + '?tab=message&category=collaboration'}>{copy.contact.collaboration}</Button>
       </div>
     </section>
     <section className="home-igaming" aria-labelledby="home-igaming-title">

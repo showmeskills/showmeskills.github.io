@@ -21,6 +21,7 @@ export function createAnalytics(browser, document) {
   const disabledKey = 'ga-disable-'+measurementId
   let consent = 'denied'
   let initialized = false
+  let viewedPath
 
   function tag() {
     browser.dataLayer.push(arguments)
@@ -44,7 +45,7 @@ export function createAnalytics(browser, document) {
   }
 
   function pageLocation() {
-    return document.querySelector('link[rel="canonical"]')?.href || officialOrigin+'/'
+    return new URL(browser.location.pathname,officialOrigin).href
   }
 
   function trackNavigation(name, destination, toLanguage) {
@@ -115,13 +116,21 @@ export function createAnalytics(browser, document) {
       script.src = 'https://www.googletagmanager.com/gtag/js?id='+measurementId
       document.head.append(script)
       initialized = true
+      viewedPath=browser.location.pathname
       tag('event', 'page_view', {site_language: pageLanguage()})
     } else {
       tag('consent', 'update', consentGranted)
     }
   }
 
-  return {setConsent, track, trackNavigation, flushNavigation}
+  function trackPageView() {
+    const path=browser.location.pathname
+    if (consent==='denied'||!initialized||viewedPath===path) return
+    viewedPath=path
+    tag('event','page_view',{site_language:pageLanguage(),page_location:pageLocation(),page_title:document.title})
+  }
+
+  return {setConsent, track, trackNavigation, flushNavigation, trackPageView}
 }
 
 let analytics

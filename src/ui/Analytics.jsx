@@ -1,4 +1,6 @@
 'use client'
+import Button from '@mui/material/Button'
+import {usePathname} from 'next/navigation'
 import {useEffect,useRef,useState} from 'react'
 import {base} from '@/site.mjs'
 import {analyticsForPage,consentKey} from '../analytics.mjs'
@@ -12,6 +14,7 @@ function readChoice() {
 }
 
 export default function Analytics({copy}) {
+  const pathname=usePathname()
   const [ready,setReady] = useState(false)
   const [open,setOpen] = useState(false)
   const [choice,setChoice] = useState(null)
@@ -24,6 +27,7 @@ export default function Analytics({copy}) {
     function sync() {
       const saved = readChoice()
       analytics.setConsent(saved)
+      analytics.trackPageView()
       analytics.flushNavigation()
       setChoice(saved)
       setOpen(saved === null)
@@ -48,13 +52,13 @@ export default function Analytics({copy}) {
     setReady(true)
     window.addEventListener('storage',syncTabs)
     window.addEventListener('pageshow',sync)
-    document.addEventListener('click',trackNavigation)
+    document.addEventListener('click',trackNavigation,true)
     return ()=>{
       window.removeEventListener('storage',syncTabs)
       window.removeEventListener('pageshow',sync)
-      document.removeEventListener('click',trackNavigation)
+      document.removeEventListener('click',trackNavigation,true)
     }
-  },[])
+  },[pathname])
 
   function select(next) {
     try { localStorage.setItem(consentKey,next) } catch {}
@@ -67,18 +71,18 @@ export default function Analytics({copy}) {
 
   if (!ready) return null
   return <>
-    <button ref={settings} className="analytics-settings" type="button" aria-expanded={open}
+    <Button ref={settings} className="analytics-settings" type="button" aria-expanded={open}
       aria-controls="analytics-preferences" onClick={()=>{
         openedFromSettings.current = !open
         if (!open) requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}))
         setOpen(!open)
-      }}>{copy.settings}</button>
+      }}>{copy.settings}</Button>
     <section id="analytics-preferences" className="analytics-preferences" hidden={!open} aria-labelledby="analytics-title">
       <h2 id="analytics-title" tabIndex={-1} ref={heading}>{copy.title}</h2>
       <p>{copy.description}</p>
       <div>
-        <button className="secondary" aria-pressed={choice==='denied'} type="button" onClick={()=>select('denied')}>{copy.decline}</button>
-        <button className="secondary" aria-pressed={choice==='granted'} type="button" onClick={()=>select('granted')}>{copy.accept}</button>
+        <Button className="secondary" variant="outlined" aria-pressed={choice==='denied'} type="button" onClick={()=>select('denied')}>{copy.decline}</Button>
+        <Button className="secondary" variant="outlined" aria-pressed={choice==='granted'} type="button" onClick={()=>select('granted')}>{copy.accept}</Button>
       </div>
     </section>
   </>
