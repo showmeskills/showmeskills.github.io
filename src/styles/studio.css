@@ -12,6 +12,8 @@
   --action-hover: light-dark(#16474d, #79e9e9);
 }
 
+.masthead-band {display: contents}
+
 .masthead {
   position: sticky;
   top: 0;

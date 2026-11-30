@@ -78,39 +78,41 @@ export default function SiteHeader({base,locale,page,site,nav,languages}) {
     setMenu(true)
   }
   return <>
-    <header className="masthead shell">
-      <a className="studio-brand" href={base+localized('/',locale)}>
-        <img src={base+'/icons/terry-mark.webp'} className="studio-logo" width="32" height="32" alt="" />
-        <span>{site.name}</span>
-      </a><span className="masthead-label">{site.studio}</span>
-      <nav className="desktop-nav" id="primary-nav" aria-label={site.nav}>{navigationContents()}</nav>
-      <div className="studio-controls">
-        <details className="desktop-language" ref={languageDetails} onKeyDown={event=>{
-          if(event.key==='Escape' && languageDetails.current.open){
-            event.preventDefault()
-            languageDetails.current.open=false
-            languageDetails.current.querySelector('summary')?.focus()
-          }
-        }}>
-          <summary aria-label={site.language} title={site.language}><i className="ph ph-globe" aria-hidden="true" />
-            <span>{activeLanguage.short}</span><i className="ph ph-caret-down" aria-hidden="true" /></summary>
-          <div className="language-options" aria-label={site.language}>{languageOptions()}</div>
-        </details>
-        <button className="header-action mobile-language" type="button" aria-label={site.language}
-          aria-haspopup="dialog" onClick={()=>languageDialog.current?.showModal()}>
-          <i className="ph ph-globe" aria-hidden="true" /><span>{activeLanguage.short}</span>
-        </button>
-        <button className="header-action theme-action" type="button" id="theme" aria-label={themeLabel}
-          title={themeLabel} onClick={switchTheme}>
-          <i aria-hidden="true" className={'ph ph-'+(current==='dark'?'moon':'sun')} /><span>{site.theme}</span>
-        </button>
-        <InstallButton label={site.install} />
-        <button className="header-action studio-menu" type="button" id="menu" aria-controls="mobile-nav"
-          aria-haspopup="dialog" aria-expanded={menu} aria-label={site.menu} onClick={openMenu}>
-          <i aria-hidden="true" className="ph ph-list" />
-        </button>
-      </div>
-    </header>
+    <div className="masthead-band">
+      <header className="masthead shell">
+        <a className="studio-brand" href={base+localized('/',locale)}>
+          <img src={base+'/icons/terry-mark.webp'} className="studio-logo" width="32" height="32" alt="" />
+          <span>{site.name}</span>
+        </a><span className="masthead-label">{site.studio}</span>
+        <nav className="desktop-nav" id="primary-nav" aria-label={site.nav}>{navigationContents()}</nav>
+        <div className="studio-controls">
+          <details className="desktop-language" ref={languageDetails} onKeyDown={event=>{
+            if(event.key==='Escape' && languageDetails.current.open){
+              event.preventDefault()
+              languageDetails.current.open=false
+              languageDetails.current.querySelector('summary')?.focus()
+            }
+          }}>
+            <summary aria-label={site.language} title={site.language}><i className="ph ph-globe" aria-hidden="true" />
+              <span>{activeLanguage.short}</span><i className="ph ph-caret-down" aria-hidden="true" /></summary>
+            <div className="language-options" aria-label={site.language}>{languageOptions()}</div>
+          </details>
+          <button className="header-action mobile-language" type="button" aria-label={site.language}
+            aria-haspopup="dialog" onClick={()=>languageDialog.current?.showModal()}>
+            <i className="ph ph-globe" aria-hidden="true" /><span>{activeLanguage.short}</span>
+          </button>
+          <button className="header-action theme-action" type="button" id="theme" aria-label={themeLabel}
+            title={themeLabel} onClick={switchTheme}>
+            <i aria-hidden="true" className={'ph ph-'+(current==='dark'?'moon':'sun')} /><span>{site.theme}</span>
+          </button>
+          <InstallButton label={site.install} />
+          <button className="header-action studio-menu" type="button" id="menu" aria-controls="mobile-nav"
+            aria-haspopup="dialog" aria-expanded={menu} aria-label={site.menu} onClick={openMenu}>
+            <i aria-hidden="true" className="ph ph-list" />
+          </button>
+        </div>
+      </header>
+    </div>
     <dialog id="mobile-nav" className="mobile-drawer" ref={menuDialog} aria-labelledby="drawer-title"
       onClose={()=>setMenu(false)} onClick={event=>{
         if(event.target===event.currentTarget)event.currentTarget.close()
