@@ -1,0 +1,150 @@
+:root[data-preset=christmas] {
+  --surface: light-dark(#fff9ee, #1b3029);
+  --fg: light-dark(#20352c, #fff5e5);
+  --muted: light-dark(#3e5347, #c5d4c6);
+  --garland-space: clamp(55px, 13.4vw, 156px);
+  scroll-padding-block-start: 80px;
+  --line: light-dark(#a8b2a1, #738d7d);
+  --edge: light-dark(#9b7a51, #a78b60);
+  --accent: light-dark(#973640, #f3c37b);
+  --action: light-dark(#8b2f3b, #f0c27e);
+  --action-ink: light-dark(#fff, #32191b);
+  --action-hover: light-dark(#712431, #ffda9d);
+}
+
+[data-preset=christmas] .masthead-band {
+  display: block;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  background: linear-gradient(180deg,
+    light-dark(#faf4e9f5, #142a21f5),
+    light-dark(#eee8dfe6, #193329e6));
+  border-block-end: 1px solid light-dark(#9b7a5155, #d0a36659);
+  backdrop-filter: blur(10px);
+}
+
+[data-preset=christmas] .masthead {
+  position: relative;
+  z-index: auto;
+  border: 0;
+  background: none;
+}
+
+[data-preset=christmas] .carousel-slide {
+  border-color: var(--edge);
+  background: var(--surface);
+}
+
+[data-preset=christmas] .home-page {
+  --home-rule: light-dark(#b5a287, #77684f);
+  --home-inset: var(--surface);
+  --diagram-ground: light-dark(#e1e9dd, #233b30);
+  --diagram-node: light-dark(#f5f6e9, #2b4537);
+  --diagram-rule: light-dark(#9eae9b, #718a72);
+}
+
+[data-preset=christmas] body {
+  isolation: isolate;
+}
+
+.christmas-scene {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,
+      light-dark(#f4efe3c2, #10231c66),
+      light-dark(#f4efe3f2, #10231cd9) 28% 72%,
+      light-dark(#f4efe3c2, #10231c66)),
+    url("./assets/christmas-forest.webp") center / cover no-repeat;
+}
+
+[data-preset=christmas] #main {
+  position: relative;
+  background:
+    url("./assets/christmas-garland.webp") center top / min(96%, 1100px) auto no-repeat,
+    radial-gradient(ellipse at 50% 10%, light-dark(#ffe5b480, #bd91494d), transparent 72%)
+      center top / 100% var(--garland-space) no-repeat;
+}
+
+[data-preset=christmas] .home-carousel,
+[data-preset=christmas] #main > .page {
+  padding-block-start: var(--garland-space);
+}
+
+.christmas-snow,
+.christmas-snow::after {
+  position: absolute;
+  inset: -226px -188px 0;
+  background-image:
+    radial-gradient(circle at 14px 37px, var(--snow) 1px, transparent 1.7px),
+    radial-gradient(circle at 48px 151px, var(--snow) 1.3px, transparent 2px),
+    radial-gradient(circle at 112px 92px, var(--snow) 1px, transparent 1.6px),
+    radial-gradient(circle at 144px 209px, var(--snow) 0.8px, transparent 1.4px);
+  background-size: 188px 226px;
+}
+
+.christmas-snow {
+  --snow: light-dark(#fff, #e9fff4);
+  opacity: .61;
+  animation: christmas-flurry 16s linear infinite;
+}
+
+.christmas-snow::after {
+  content: "";
+  opacity: .58;
+  background-position: 76px 51px;
+  animation: christmas-flurry 31s linear infinite reverse;
+}
+
+.christmas-deer-track {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--garland-space);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.christmas-deer {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: 3px;
+  width: clamp(50px, 9vw, 108px);
+  translate: -110% 0;
+  animation: christmas-crossing 19s linear 100ms infinite;
+}
+
+.christmas-deer span {
+  display: block;
+  aspect-ratio: 400 / 293;
+  background: url("./assets/christmas-reindeer.webp") center / contain no-repeat;
+  filter: drop-shadow(0 3px 7px #20120470);
+  animation: christmas-leap 1.25s ease-in-out infinite;
+}
+
+[data-preset=christmas] .home-writing {
+  text-shadow: 0 1px 4px var(--bg), 0 0 7px var(--bg);
+}
+
+@keyframes christmas-flurry {
+  to { transform: translate3d(188px, 226px, 0); }
+}
+
+@keyframes christmas-crossing {
+  62%, 100% { translate: 100vw 0; }
+}
+
+@keyframes christmas-leap {
+  50% { transform: translateY(-16%) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow,
+  .christmas-snow::after,
+  .christmas-deer,
+  .christmas-deer span { animation: none; }
+  .christmas-deer { inset-inline-start: auto; inset-inline-end: 5%; translate: none; }
+}
