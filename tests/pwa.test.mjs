@@ -51,7 +51,11 @@ test('scoped PWA caches public documents and keeps contact and API data out', as
   assert.equal(await fetchPage('https://api.example.org/verify','cors'),undefined)
   assert.ok(!stored.has(scope+'zh/contact/'))
   assert.ok(!stored.has(scope+'en/contact/'))
+  assert.equal(await fetchPage('admin'),undefined)
+  assert.equal(await fetchPage('admin/'),undefined)
+  assert.equal(await fetchPage('admin/app.js','cors'),undefined)
   offline=true
+  assert.equal(await fetchPage('admin/'),undefined)
   assert.equal(await fetchPage('en/'),'Public HTML')
   assert.equal(await fetchPage('zh/writing/react-angular-micro-frontends/'),'Public HTML')
   assert.equal(await fetchPage('zh/contact/'),'Offline fallback')
