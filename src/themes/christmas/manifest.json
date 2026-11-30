@@ -1,9 +1,0 @@
-{
-  "id": "christmas",
-  "name": "圣诞冬景",
-  "version": "1.0.2",
-  "canvas": {
-    "light": "#f4efe3",
-    "dark": "#13251e"
-  }
-}
