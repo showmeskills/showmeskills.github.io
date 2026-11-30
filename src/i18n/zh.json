@@ -40,9 +40,8 @@
     "previousSlide": "上一张",
     "nextSlide": "下一张",
     "viewProject": "查看案例",
-    "sponsorTitle": "一起做 AI 产品",
-    "sponsorIntro": "欢迎合作开发基于自定义 AI Agent 的产品。",
-    "sponsorAction": "寻找合作商"
+    "sponsorTitle": "联系 Terry",
+    "sponsorIntro": "欢迎联系我聊招聘机会或项目合作。"
   },
   "igaming": {
     "heading": "iGaming 产品参考",
@@ -80,7 +79,7 @@
     },
     "contact": {
       "title": "联系与合作",
-      "description": "一起开发自定义 AI Agent 产品。欢迎问 AI 或留言。"
+      "description": "欢迎联系 Terry 聊招聘或项目合作，也可以向 Talia 了解他的工作。"
     },
     "privacy": {
       "title": "隐私",
@@ -238,12 +237,15 @@
   },
   "contact": {
     "title": "联系与合作",
-    "intro": "一起开发自定义 AI Agent 产品。欢迎问 AI 或留言。",
+    "intro": "欢迎联系 Terry 聊招聘或项目合作，也可以向 Talia 了解他的工作。",
     "verification": "Google reCAPTCHA",
-    "verificationIntro": "通过验证后即可开始对话或留言。",
-    "verify": "验证并打开",
+    "verificationIntro": "通过验证即可打开 Talia，或发送已填写的留言。",
+    "verify": "开始验证",
     "unavailable": "联系服务暂不可用。你可以在这里找到 Terry：",
-    "askAI": "询问 AI",
+    "askAI": "询问 Talia",
+    "recruitment": "招聘联系",
+    "collaboration": "项目合作",
+    "general": "其他留言",
     "leaveMessage": "给 Terry 留言",
     "aiRepresentative": "Terry 的 AI 代表",
     "conversation": "对话",
@@ -257,11 +259,15 @@
     "leaveTitle": "给 Terry 留言",
     "message": "留言",
     "email": "回复邮箱（可选）",
-    "consent": "同意将留言和选填的电子邮箱发送给 Terry。",
+    "consent": "同意将留言和我填写的回复邮箱发送给 Terry。",
     "submit": "提交留言"
   },
   "contactStatus": {
     "verificationError": "验证未完成，请重试。",
+    "recruitmentHint": "简单介绍岗位和团队。",
+    "collaborationHint": "简单介绍项目，以及希望 Terry 参与的部分。",
+    "emailRequired": "回复邮箱",
+    "messageHint": "请填写留言后再提交。",
     "verificationStart": "正在启动验证…",
     "visitor": "你",
     "expired": "会话已过期，请重新验证。",
@@ -273,11 +279,11 @@
     "voiceFailed": "无法录音。请检查麦克风，或改用文字提问。",
     "voiceTranscript": "没有听清这段录音。请重新录制，或改用文字提问。",
     "voiceUnavailable": "无法发送录音。请重试，或改用文字提问。",
-    "handoff": "你可以选择给 Terry 留言。",
+    "handoff": "这件事可以请 Terry 本人确认。",
     "aiUnavailable": "AI 暂不可用，你仍然可以留言。",
     "submitting": "正在提交留言…",
-    "saved": "留言已提交。",
-    "saveError": "留言发送失败，请重试。",
-    "verificationReady": "请勾选 reCAPTCHA 验证框以打开客服。"
+    "saved": "留言已收到。",
+    "saveError": "留言未能提交，草稿仍保留在当前页面。",
+    "verificationReady": "请勾选 reCAPTCHA 完成验证。"
   }
 }

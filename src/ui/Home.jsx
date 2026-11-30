@@ -40,7 +40,10 @@ export default function Home({locale, copy}) {
         <h2 id="home-sponsorship-title">{home.sponsorTitle}</h2>
         <p>{home.sponsorIntro}</p>
       </div>
-      <a className="button" href={link('/contact/') + '?tab=message'}>{home.sponsorAction} <i aria-hidden="true" className="ph ph-arrow-right" /></a>
+      <div className="contact-actions">
+        <a className="button" href={link('/contact/') + '?tab=message&category=recruitment'}>{copy.contact.recruitment}</a>
+        <a className="secondary" href={link('/contact/') + '?tab=message&category=collaboration'}>{copy.contact.collaboration}</a>
+      </div>
     </section>
     <section className="home-igaming" aria-labelledby="home-igaming-title">
       <h2 id="home-igaming-title">{igaming.heading}</h2>
