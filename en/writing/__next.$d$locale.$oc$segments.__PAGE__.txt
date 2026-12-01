@@ -1,0 +1,31 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:"/_next/static/chunks/3so8-ntp0t_g8.js"
+c:"/_next/static/chunks/0pkq1nzd39vbh.js"
+d:"/_next/static/chunks/39fko3ftamn8x.js"
+e:"/_next/static/chunks/1mm_60wsfcp80.js"
+f:I[82471,["$b","$c","$d","$e"],"default"]
+10:I[97367,["$4"],"OutletBoundary"]
+11:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$4"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$4"],"$16"]
+18:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","section",null,{"className":"shell page","children":[["$","h1",null,{"children":"Writing"}],["$","p",null,{"className":"lead","children":"Engineering notes on the systems behind the interface."}],["$","div",null,{"className":"entries","children":[["$","article","react-angular-micro-frontends",{"children":[["$","small",null,{"children":"Frontend architecture"}],["$","h2",null,{"children":["$","$Lf",null,{"href":"/en/writing/react-angular-micro-frontends/","children":"Micro frontends with React and Angular"}]}],["$","p",null,{"children":"Where to draw the boundaries when more than one framework ships in the same product."}]]}],["$","article","nextjs-headless-cms-seo",{"children":[["$","small",null,{"children":"Web performance"}],["$","h2",null,{"children":["$","$Lf",null,{"href":"/en/writing/nextjs-headless-cms-seo/","children":"SEO for a Next.js headless CMS"}]}],["$","p",null,{"children":"Make the page content, routes and metadata agree before optimizing rendering."}]]}],["$","article","node-sse-message-delivery",{"children":[["$","small",null,{"children":"Real-time systems"}],["$","h2",null,{"children":["$","$Lf",null,{"href":"/en/writing/node-sse-message-delivery/","children":"Reliable message delivery with Node.js and SSE"}]}],["$","p",null,{"children":"What changes when the HTTP response stays open and clients can reconnect."}]]}]]}],false,false,false]}],[["$","script","script-0",{"src":"/_next/static/chunks/1mm_60wsfcp80.js","async":true}]],["$","$L10",null,{"children":["$","$11",null,{"name":"Next.MetadataOutlet","children":"$@12"}]}]]}],"p":"$@13","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"segments","t":"oc","k":"writing","s":[]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":["en","offline.html","rss.xml","zh"]},"h":196656,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$11",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"React, Next.js & Node.js Engineering Notes | Terry Yan"}],["$","meta","1",{"name":"description","content":"Read Terry Yan’s engineering notes on React micro frontends, SEO for a Next.js headless CMS, and reliable message streaming with Node.js and SSE."}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"AI Developer,iGaming Developer,MimiGame Supporter"}],["$","link","4",{"rel":"canonical","href":"https://showmeskills.github.io/en/writing/"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://showmeskills.github.io/en/writing/"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://showmeskills.github.io/zh/writing/"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://showmeskills.github.io/en/writing/"}],["$","link","8",{"rel":"alternate","type":"application/rss+xml","href":"https://showmeskills.github.io/en/rss.xml"}],["$","meta","9",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","10",{"name":"apple-mobile-web-app-title","content":"Terry"}],["$","meta","11",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","12",{"property":"og:title","content":"React, Next.js & Node.js Engineering Notes | Terry Yan"}],["$","meta","13",{"property":"og:description","content":"Read Terry Yan’s engineering notes on React micro frontends, SEO for a Next.js headless CMS, and reliable message streaming with Node.js and SSE."}],["$","meta","14",{"property":"og:url","content":"https://showmeskills.github.io/en/writing/"}],["$","meta","15",{"property":"og:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"React, Next.js & Node.js Engineering Notes | Terry Yan"}],["$","meta","18",{"name":"twitter:description","content":"Read Terry Yan’s engineering notes on React micro frontends, SEO for a Next.js headless CMS, and reliable message streaming with Node.js and SSE."}],["$","meta","19",{"name":"twitter:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","link","20",{"rel":"icon","href":"/icons/ty-favicon.png","sizes":"32x32","type":"image/png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/icons/ty-apple.png","sizes":"180x180","type":"image/png"}],["$","$L18","22",{}]]}]}],null]}],null]}],"p":"$@19","v":null,"s":"$9"}},"a":"$@1a","u":"$@1b","b":"qw_GAyo2ufTfdfAEziGKt"}
+12:null
+1b:true
+9:300
+9:C
+1a:0
+7:"$undefined"
+19:"$undefined"
+13:"$undefined"

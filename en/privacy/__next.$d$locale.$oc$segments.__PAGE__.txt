@@ -1,0 +1,26 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","section",null,{"className":"shell page prose","children":[["$","h1",null,{"children":"Privacy"}],["$","p",null,{"className":"lead","children":"How chat, messages and notifications are handled."}],false,false,false,[["$","p",null,{"children":"When live AI is enabled, chat text and recent context go to Cloudflare Workers AI to generate a reply. If you send a voice message, the audio goes to Cloudflare for transcription. The site keeps recordings and conversation history in the open browser tab during the session."}],["$","p",null,{"children":"Messages and optional reply emails are stored for up to 30 days. Telegram sends Terry a private notification. If Terry reads the message through the bot, Telegram also processes its contents."}],["$","p",null,{"children":"If you allow analytics, Google Analytics uses analytics cookies to measure page visits and actions such as language switches and successful message submissions. Analytics events exclude chat text, message content, email addresses, verification tokens and message references. This browser remembers your choice. Use Analytics settings in the footer to change it."}],["$","p",null,{"children":"The local preview stores test messages locally. When Telegram notifications are enabled, the bot sends Terry a private message reference."}]]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1mm_60wsfcp80.js","async":true}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"segments","t":"oc","k":"privacy","s":[]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":["en","offline.html","rss.xml","zh"]},"h":196656,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Privacy | Terry Yan"}],["$","meta","1",{"name":"description","content":"How chat, messages and notifications are handled."}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"AI Developer,iGaming Developer,MimiGame Supporter"}],["$","meta","4",{"name":"robots","content":"noindex"}],["$","link","5",{"rel":"canonical","href":"https://showmeskills.github.io/en/privacy/"}],["$","link","6",{"rel":"alternate","hrefLang":"en","href":"https://showmeskills.github.io/en/privacy/"}],["$","link","7",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://showmeskills.github.io/zh/privacy/"}],["$","link","8",{"rel":"alternate","hrefLang":"x-default","href":"https://showmeskills.github.io/en/privacy/"}],["$","link","9",{"rel":"alternate","type":"application/rss+xml","href":"https://showmeskills.github.io/en/rss.xml"}],["$","meta","10",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","11",{"name":"apple-mobile-web-app-title","content":"Terry"}],["$","meta","12",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","13",{"property":"og:title","content":"Privacy | Terry Yan"}],["$","meta","14",{"property":"og:description","content":"How chat, messages and notifications are handled."}],["$","meta","15",{"property":"og:url","content":"https://showmeskills.github.io/en/privacy/"}],["$","meta","16",{"property":"og:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","meta","17",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","18",{"name":"twitter:title","content":"Privacy | Terry Yan"}],["$","meta","19",{"name":"twitter:description","content":"How chat, messages and notifications are handled."}],["$","meta","20",{"name":"twitter:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","link","21",{"rel":"icon","href":"/icons/ty-favicon.png","sizes":"32x32","type":"image/png"}],["$","link","22",{"rel":"apple-touch-icon","href":"/icons/ty-apple.png","sizes":"180x180","type":"image/png"}],["$","$L13","23",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"qw_GAyo2ufTfdfAEziGKt"}
+d:null
+16:true
+9:300
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"

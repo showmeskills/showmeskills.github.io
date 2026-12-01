@@ -1,0 +1,26 @@
+3:"$Sreact.fragment"
+4:"/_next/static/chunks/3qfy96eoyh-ek.js"
+5:I[39756,["$4"],"default"]
+6:I[37457,["$4"],"default"]
+b:I[97367,["$4"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[97367,["$4"],"$f"]
+11:"MetadataBoundary"
+12:I[97367,["$4"],"$11"]
+13:I[27201,["$4"],"IconMark"]
+8:X
+8:C
+9:X
+a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","section",null,{"className":"shell page","children":["$","div",null,{"className":"prose","children":[["$","h1",null,{"children":"关于 Terry"}],["$","p",null,{"className":"lead","children":"我是一名在悉尼工作的全栈工程师，关注企业 Web 平台、实时消息和 AI 辅助开发。"}],["$","p",null,{"children":"我常驻澳大利亚悉尼，工作涵盖前端架构、可复用组件、内容平台以及消息系统后端。"}],["$","h2",null,{"children":"规模与交付"}],["$","ul",null,{"children":[["$","li",null,{"children":"采用分布式架构支撑 10,000 人同时在线。"}],["$","li",null,{"children":"跨平台交付多种类型的小游戏。"}],["$","li",null,{"children":"接入多种支付渠道，包括虚拟货币、Mastercard、微信支付和支付宝。"}]]}],["$","h2",null,{"children":"工作方向"}],["$","ul",null,{"children":[["$","li","使用 Next.js 交付无头 CMS 内容",{"children":"使用 Next.js 交付无头 CMS 内容"}],["$","li","基于 single-spa 和可复用 Web Components 的 React 与 Angular 微前端",{"children":"基于 single-spa 和可复用 Web Components 的 React 与 Angular 微前端"}],["$","li","基于 Node.js、SSE 和 Redis 设计自定义 AI Agent 架构，包含有限重试与消息去重机制",{"children":"基于 Node.js、SSE 和 Redis 设计自定义 AI Agent 架构，包含有限重试与消息去重机制"}]]}]]}]}],[["$","script","script-0",{"src":"/_next/static/chunks/1mm_60wsfcp80.js","async":true}]],["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$9"}}]]
+2:[["children",{"s":{"n":"segments","t":"oc","k":"about","s":[]},"h":65600,"d":{"r":["$","$3","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@7","v":"$8","s":"$9"},"c":"$Qa"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"zh","s":["en","offline.html","rss.xml","zh"]},"h":196656,"c":"$Q2"}]]
+0:{"t":{"t":{"s":"","h":131152,"c":"$Q1"},"h":{"r":["$","$3","h",{"children":[null,["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"关于 Terry | Terry Yan"}],["$","meta","1",{"name":"description","content":"我是一名在悉尼工作的全栈工程师，关注企业 Web 平台、实时消息和 AI 辅助开发。"}],["$","link","2",{"rel":"manifest","href":"/site.webmanifest"}],["$","meta","3",{"name":"keywords","content":"AI Developer,iGaming Developer,MimiGame Supporter"}],["$","link","4",{"rel":"canonical","href":"https://showmeskills.github.io/zh/about/"}],["$","link","5",{"rel":"alternate","hrefLang":"en","href":"https://showmeskills.github.io/en/about/"}],["$","link","6",{"rel":"alternate","hrefLang":"zh-Hans","href":"https://showmeskills.github.io/zh/about/"}],["$","link","7",{"rel":"alternate","hrefLang":"x-default","href":"https://showmeskills.github.io/en/about/"}],["$","link","8",{"rel":"alternate","type":"application/rss+xml","href":"https://showmeskills.github.io/zh/rss.xml"}],["$","meta","9",{"name":"mobile-web-app-capable","content":"yes"}],["$","meta","10",{"name":"apple-mobile-web-app-title","content":"Terry"}],["$","meta","11",{"name":"apple-mobile-web-app-status-bar-style","content":"default"}],["$","meta","12",{"property":"og:title","content":"关于 Terry | Terry Yan"}],["$","meta","13",{"property":"og:description","content":"我是一名在悉尼工作的全栈工程师，关注企业 Web 平台、实时消息和 AI 辅助开发。"}],["$","meta","14",{"property":"og:url","content":"https://showmeskills.github.io/zh/about/"}],["$","meta","15",{"property":"og:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","meta","16",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","17",{"name":"twitter:title","content":"关于 Terry | Terry Yan"}],["$","meta","18",{"name":"twitter:description","content":"我是一名在悉尼工作的全栈工程师，关注企业 Web 平台、实时消息和 AI 辅助开发。"}],["$","meta","19",{"name":"twitter:image","content":"https://showmeskills.github.io/architecture.webp"}],["$","link","20",{"rel":"icon","href":"/icons/ty-favicon.png","sizes":"32x32","type":"image/png"}],["$","link","21",{"rel":"apple-touch-icon","href":"/icons/ty-apple.png","sizes":"180x180","type":"image/png"}],["$","$L13","22",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$9"}},"a":"$@15","u":"$@16","b":"qw_GAyo2ufTfdfAEziGKt"}
+d:null
+16:true
+9:300
+9:C
+15:0
+7:"$undefined"
+14:"$undefined"
+e:"$undefined"
