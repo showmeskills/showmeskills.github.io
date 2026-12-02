@@ -1,6 +1,6 @@
-:HL["/_next/static/chunks/0hi3ym9emp3qv.css","style"]
+:HL["/_next/static/chunks/2obvwgxnzo03o.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"segments","t":"oc","k":"writing/nextjs-headless-cms-seo","s":[]},"h":65600,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"zh","s":["en","offline.html","rss.xml","zh"]},"h":196656,"c":"$Q2"}]]
-0:{"b":"lPu8zzZP70b--SuUAwhmZ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"iH7QVrWa81CCzsbC4jePm","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}

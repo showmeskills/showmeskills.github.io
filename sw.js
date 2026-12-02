@@ -1,10 +1,14 @@
 const scope = new URL(self.registration.scope)
 const prefix = 'terry-studio:' + scope.pathname + ':'
-const cacheName = prefix + 'v7'
+const cacheName = prefix + 'v8'
 const offline = new URL('offline.html', scope).href
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.add(offline)))
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName)
+    await cache.add(offline)
+    await self.skipWaiting()
+  })())
 })
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -17,6 +21,7 @@ function isPublicPage(path) {
   return /^(?:(?:en|zh)\/)?(?:$|(?:projects|films|about|privacy|writing(?:\/[a-z0-9-]+)?)\/?)$/.test(path)
 }
 function save(event, cache, request, response) {
+  if (/(?:^|,)\s*no-(?:cache|store)\b/i.test(response.headers.get('cache-control') ?? '')) return
   if (response.ok && response.type !== 'opaque' && !response.redirected) {
     const copy = response.clone()
     event.waitUntil((async () => {
