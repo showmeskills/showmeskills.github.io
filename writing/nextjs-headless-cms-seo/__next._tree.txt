@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/42eaz0t4ze6r5.css","style"]
+:HL["/_next/static/chunks/0hi3ym9emp3qv.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":128}]]
 1:[["children",{"s":{"n":"segments","t":"oc","k":"writing/nextjs-headless-cms-seo","s":["en","offline.html","rss.xml","zh"]},"h":65584,"c":"$Q2"}]]
-0:{"b":"qw_GAyo2ufTfdfAEziGKt","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"lPu8zzZP70b--SuUAwhmZ","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
