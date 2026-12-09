@@ -19,53 +19,52 @@ real difference to costs.
 But what happens once people start using that
 prototype? If ten thousand people are online
 
-00:00:25.735 --> 00:00:28.990 line:14%
+00:00:25.735 --> 00:00:28.667 line:14%
 at once, can their messages still get through
 on time?
 
-00:00:28.990 --> 00:00:36.546 line:14%
-I’m Terry. I’ve worked on distributed systems
-that supported ten thousand concurrent users.
+00:00:28.967 --> 00:00:31.787 line:14%
+I’m Terry, a full-stack and AI developer.
 
-00:00:36.546 --> 00:00:39.120 line:14%
-I also design custom AI agents.
+00:00:32.787 --> 00:00:34.777 line:14%
+Here’s what happens after the demo.
 
-00:00:39.120 --> 00:00:44.193 line:14%
+00:00:35.250 --> 00:00:40.318 line:14%
 I’ve spent nearly eight years building web
 front ends. I’ve helped modernize enterprise
 
-00:00:44.193 --> 00:00:49.324 line:14%
+00:00:40.318 --> 00:00:45.449 line:14%
 apps so older pages could run alongside new
 modules. I’ve also built web platforms where
 
-00:00:49.324 --> 00:00:53.230 line:14%
+00:00:45.449 --> 00:00:49.355 line:14%
 teams can update content separately from the
 pages that display it.
 
-00:00:53.230 --> 00:00:58.444 line:14%
+00:00:49.355 --> 00:00:54.569 line:14%
 I’ve built AI chat that draws on a company
 knowledge base and streams answers as they’re
 
-00:00:58.444 --> 00:01:02.710 line:14%
+00:00:54.569 --> 00:00:58.835 line:14%
 generated. I’ve also handled dropped
 connections and duplicate messages.
 
-00:01:02.710 --> 00:01:08.946 line:14%
+00:00:58.835 --> 00:01:05.071 line:14%
 In the design for With U, you can create an AI
 companion. It can send a voice reply and pick
 
-00:01:08.946 --> 00:01:12.470 line:14%
+00:01:05.071 --> 00:01:08.595 line:14%
 up your conversation the next time you open
 the app.
 
-00:01:12.470 --> 00:01:18.707 line:14%
+00:01:08.595 --> 00:01:14.832 line:14%
 I’m also interested in making short videos
 with AI. I’d like to see how we can tell the
 
-00:01:18.707 --> 00:01:22.650 line:14%
+00:01:14.832 --> 00:01:18.775 line:14%
 story of a product in a way that keeps people
 watching.
 
-00:01:22.650 --> 00:01:27.210 line:14%
+00:01:18.775 --> 00:01:23.333 line:14%
 If you have an AI product you’d like to build,
 let’s talk.
